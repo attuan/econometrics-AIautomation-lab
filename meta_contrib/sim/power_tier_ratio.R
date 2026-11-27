@@ -23,7 +23,8 @@ sim_journals <- function(p_lo, ratio, sigma, subset) {
   do.call(rbind, out)
 }
 
-if (sys.nframe() == 0L || isTRUE(getOption("run_power_main", TRUE))) {
+RUN_MAIN <- sys.nframe() == 0L || isTRUE(getOption("run_power_main", TRUE))
+if (RUN_MAIN && isTRUE(getOption("run_power_grid", TRUE))) {
 grid <- expand.grid(p_lo = c(0.05, 0.10, 0.20), ratio = c(1, 1.5, 2, 3), sigma = c(0.3, 0.6),
                     subset = c(1, 0.4), KEEP.OUT.ATTRS = FALSE)
 REPS <- 200; B <- 500
@@ -46,6 +47,10 @@ for (g in seq_len(nrow(grid))) {
 out <- do.call(rbind, res)
 dir.create("data/sim", showWarnings = FALSE, recursive = TRUE)
 write.csv(out, "data/sim/power_tier_ratio.csv", row.names = FALSE)
+}
+
+if (RUN_MAIN) {
+set.seed(20261125)
 
 # 10_confirm.R を通すための合成データ（論文×質問の P を持つ。格の差を少し入れておく）
 mk <- function() {
@@ -60,11 +65,15 @@ mk <- function() {
   d <- do.call(rbind, rows)
   n <- nrow(d); shift <- c(0.8, 0.3, 0)[d$tier]  # 一流ほど上がる量（合成データの仮定）
   for (q in c(CONTENT_Q, STYLE_Q, "Gd", "TS")) d[[q]] <- inv(rnorm(n, -1, 1.5))
-  for (q in TYPE_ITEMS$C1) d[[q]] <- inv(rnorm(n, -1.5 + shift, 1.5))
-  for (q in TYPE_ITEMS$X) d[[q]] <- inv(rnorm(n, -1.5 - shift, 1.5))
+  # 同じ型の質問は、論文ごとの共通の成分で相関させる（実データでも型の中の質問は強く相関する。仮定）
+  lat <- function(base) { u <- rnorm(n, base, 1.5); function() inv(u + rnorm(n, 0, 0.6)) }
+  for (k in names(TYPE_ITEMS)) {
+    base <- switch(k, C1 = -1.5 + shift, X = -1.5 - shift, -1)
+    g <- lat(base); for (q in TYPE_ITEMS[[k]]) d[[q]] <- g()
+  }
   d$TS <- inv(-2 + 0.8 * qlogis(d$ST03) - 0.6 * qlogis(d$ST02) + 0.5 * shift + rnorm(n, 0, 0.8))
   d
 }
 write.csv(mk(), "data/sim/papers_sim.csv", row.names = FALSE)
-message("完了: data/sim/power_tier_ratio.csv, data/sim/papers_sim.csv")
+message("完了: data/sim/papers_sim.csv（検出力の表は options(run_power_grid = FALSE) で省ける）")
 }

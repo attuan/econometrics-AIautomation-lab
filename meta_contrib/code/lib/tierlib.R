@@ -1,8 +1,8 @@
 # 雑誌の格の比較に使う関数（H01・H02・H03・H07・H11・H16・H18・H22・H25）。base R と MASS だけを使う。
 # 推定対象の決め方（ロック前の案。paper/main.tex「推定の方法」と同じ）:
-#   型の該当: その型の質問の P(はい) の平均が 0.5 以上
+#   型の該当: その型の質問の P(はい) の平均が、型ごとの線（research/type_thresholds.csv）以上。線0.5は感度分析
 #   格ごとの割合: 雑誌ごとの割合を出し、格の中で雑誌を等しい重みで平均する（主）。論文を等しく数える版は感度分析
-#   推論: 雑誌を、格の中で復元抽出するブートストラップ（パーセンタイル法、B=2000）
+#   推論: 雑誌単位の t 区間（デルタ法。tier_ratio_t）が主。ブートストラップ（tier_ratio）は論文を等しく数える感度分析で使う
 
 STYLE_Q <- c(sprintf("ST%02d", c(1:19, 22:24)))  # ST20・ST21（語数）はモデルが数えられないので使わず、語数を入れる
 CONTENT_Q <- c("P1", "P2", "P3", "C1a", "C1b", "C1c", "C1d", "Xa", "Xb", "Xc", "Xd",
@@ -10,11 +10,23 @@ CONTENT_Q <- c("P1", "P2", "P3", "C1a", "C1b", "C1c", "C1d", "Xa", "Xb", "Xc", "
 TYPE_ITEMS <- list(C1 = c("C1a", "C1b", "C1c", "C1d"), X = c("Xa", "Xb", "Xc", "Xd"),
                    C2 = c("C2a", "C2b", "C2c", "C2d"), G = c("Ga", "Gb", "Gc"), B = c("Ba", "Bb", "Bc"))
 
-add_types <- function(d) {
-  for (k in names(TYPE_ITEMS)) d[[k]] <- as.integer(rowMeans(d[, TYPE_ITEMS[[k]], drop = FALSE]) >= 0.5)
+# 型ごとの「はい」の線（ロック前の決定 (5)、2026-11-27 人が承認）。正解づけ80本で κ が最大の線（code/05b_thresholds.py）。
+# thr = "fixed"（主）なら research/type_thresholds.csv を読む。thr = 0.5 なら全部 0.5（感度分析）
+read_thresholds <- function(thr = "fixed", file = "research/type_thresholds.csv") {
+  keys <- c(names(TYPE_ITEMS), "S1", "S2", "S3")
+  if (is.numeric(thr)) return(setNames(rep(thr, length(keys)), keys))
+  t <- read.csv(file, stringsAsFactors = FALSE)
+  out <- setNames(t$threshold, t$type)
+  miss <- setdiff(keys, names(out)); if (length(miss)) stop("線が無い型: ", paste(miss, collapse = ", "))
+  out[keys]
+}
+
+add_types <- function(d, thr = "fixed") {
+  th <- read_thresholds(thr)
+  for (k in names(TYPE_ITEMS)) d[[k]] <- as.integer(rowMeans(d[, TYPE_ITEMS[[k]], drop = FALSE]) >= th[[k]])
   d$method  <- as.integer(d$P1 >= 0.5 & d$P1 >= d$P2 & d$P1 >= d$P3)
   d$applied <- as.integer(d$P2 >= 0.5 & d$P2 > d$P1 & d$P2 >= d$P3)
-  d$simonly <- as.integer(d$Sc >= 0.5 & d$Sa < 0.5 & d$Sb < 0.5)
+  d$simonly <- as.integer(d$Sc >= th[["S3"]] & d$Sa < th[["S1"]] & d$Sb < th[["S2"]])
   d$G_nonUS <- as.integer(d$G == 1 & d$Gd < 0.5)
   d$logwords <- log(d$words)
   d
@@ -117,9 +129,16 @@ tier_ratio_t <- function(d, y, num, den) {
        shares = c(num = unname(a["m"]), den = unname(b["m"])), n = nrow(d), n_journals = nrow(jt))
 }
 
-# 判定の規則（案 C。ロック前に人が決める）: 支持 = 下限 > 1、棄却 = 上限 < reject_below
+# 判定の規則（案 C。2026-11-27 人が承認）: 支持 = 下限 > 1、棄却 = 上限 < reject_below
 judge_ratio_C <- function(r, reject_below) {
   if (r$ci[1] > 1) return("支持")
   if (r$ci[2] < reject_below) return("棄却")
   "保留"
 }
+
+# 多重検定（2026-11-27 人が承認）: 判定は補正なしの95%区間。比の6仮説には Holm 補正の片側 p 値を併記する
+# 帰無仮説は「比 ≦ 1」、対立仮説は「比 > 1」（どの仮説も、予想する向きの格を分子に置いている）
+p_one_sided <- function(r) unname(pt(log(r$estimate) / r$se_log, r$df, lower.tail = FALSE))
+
+# 比較の組の感度分析（2026-11-27 人が承認）: 主は一流対三流。一流対それ以外（二流と三流をまとめて格3とみなす）
+merge_lower_tiers <- function(d) { d$tier[d$tier %in% c(2, 3)] <- 3; d }
