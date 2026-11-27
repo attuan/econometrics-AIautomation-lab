@@ -1,0 +1,10 @@
+[
+  {
+    "locked_at": "2026-11-27T18:58:42+09:00",
+    "git_head": "a178dd8a9658cc3df504a15e1da6f047791d19e7",
+    "files": {
+      "paper/main.tex": "7deff6aaba7bbce052a18714d8d8be7f3e88cf81a42ccc2ba56e24decabfc265",
+      "hypotheses/hypotheses.json": "f133a3eadaa5d0c78a74fea7732f021c85ccfc985f0412da6f006131f7968043"
+    }
+  }
+]
