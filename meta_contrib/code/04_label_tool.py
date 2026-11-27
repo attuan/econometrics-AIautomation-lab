@@ -5,6 +5,7 @@
 - 答えはブラウザに自動保存される。終わったら画面の「CSV を書き出す」で
   label_sheet_<名前>_<日付>.csv を保存し、data/derived/ に置く。
 - 手順と定義は research/labeling_protocol.md。
+- 日本語訳（code/04b_translate.py の出力）があれば、原文の下に出す（J キーで表示・非表示）。判断は英語の原文で行う。
 - 使い方: python3 code/04_label_tool.py && open data/derived/label_tool.html
 """
 import csv, json
@@ -65,6 +66,8 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;
 #grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}#grid button{min-width:2.6em;padding:2px 6px;font-size:12px}
 #grid button.done{background:var(--done)}#grid button.cur{outline:2px solid var(--accent)}
 .status{font-size:13px;color:var(--muted)}
+#ja{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px dashed var(--line)}
+#ja .lab{font-size:12px;color:var(--muted);margin-bottom:4px}#jaT{font-weight:600;margin:0 0 6px}#jaA{margin:0;white-space:pre-wrap;line-height:1.85}
 </style></head><body>
 <header>
   <b>正解づけ（H23）</b>
@@ -72,6 +75,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;
   <span class="status" id="prog"></span>
   <span class="grow"></span>
   <button id="prev">← 前</button><button id="next" class="primary">次 →</button>
+  <button id="jabtn">日本語訳</button>
   <button id="export">CSV を書き出す</button>
   <label class="status"><input id="imp" type="file" accept=".csv" class="hidden"><button id="impbtn" type="button">CSV を読み込む</button></label>
 </header>
@@ -80,6 +84,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;
     <div class="meta" id="pos"></div>
     <h1 id="title"></h1>
     <p id="abstract"></p>
+    <div id="ja"><div class="lab">日本語訳（参考。判断は英語の原文で行う）</div><p id="jaT"></p><p id="jaA"></p></div>
   </section>
   <section class="card" id="right">
     <div id="qs"></div>
@@ -87,7 +92,7 @@ main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;
       <div class="opts"><button data-k="known" data-v="1" class="kb">知っている</button></div></div>
       <div class="def">著者や雑誌を思い出せるなら押す（その論文を外した集計も出す）。</div></div>
     <div class="q"><div class="name" style="font-weight:600">メモ</div><textarea id="memo" placeholder="迷った理由など"></textarea></div>
-    <div class="status">キー操作: 1＝はい 0＝いいえ /＝? を、上から順に未回答の問いへ入れる。M A T O で種類。→ ← で移動。答えはこのブラウザに自動保存される。</div>
+    <div class="status">キー操作: 1＝はい 0＝いいえ /＝? を、上から順に未回答の問いへ入れる。M A T O で種類。→ ← で移動。J で日本語訳。答えはこのブラウザに自動保存される。</div>
     <div id="grid"></div>
   </section>
 </main>
@@ -96,7 +101,7 @@ const PAPERS = __PAPERS__;
 const QS = __QUESTIONS__;
 const COLS = ["T","C1","X","C2","G","B","S1","S2","S3","known","memo"];
 const STORE = "h23-labels-v1";
-let st = {i:0, who:"", a:{}};
+let st = {i:0, who:"", a:{}, ja:true};
 try { const s = JSON.parse(localStorage.getItem(STORE)||"null"); if (s) st = Object.assign(st, s); } catch(e) {}
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify(st)); }catch(e){} }
 const $ = s => document.querySelector(s);
@@ -107,6 +112,10 @@ function render(){
   const p = PAPERS[st.i], a = ans();
   $("#pos").textContent = `${st.i+1} / ${PAPERS.length}`;
   $("#title").textContent = p.title; $("#abstract").textContent = p.abstract;
+  const hasJa = !!(p.abstract_ja || p.title_ja);
+  $("#ja").classList.toggle("hidden", !(st.ja && hasJa)); $("#jabtn").classList.toggle("hidden", !hasJa);
+  $("#jaT").textContent = p.title_ja || ""; $("#jaA").textContent = p.abstract_ja || "";
+  $("#jabtn").textContent = st.ja ? "日本語訳を隠す (J)" : "日本語訳を出す (J)";
   const qs = $("#qs"); qs.innerHTML = "";
   for (const q of QS) {
     if (!active(q,a)) continue;
@@ -135,6 +144,7 @@ function render(){
 }
 function go(k){ st.i = Math.max(0, Math.min(PAPERS.length-1, k)); save(); render(); window.scrollTo(0,0); $("#left").scrollTop = 0; }
 $("#prev").onclick = () => go(st.i-1); $("#next").onclick = () => go(st.i+1);
+$("#jabtn").onclick = () => { st.ja = !st.ja; save(); render(); };
 $("#memo").oninput = e => { ans().memo = e.target.value; save(); };
 $("#who").oninput = e => { st.who = e.target.value.trim(); save(); };
 document.addEventListener("keydown", e => {
@@ -142,6 +152,7 @@ document.addEventListener("keydown", e => {
   const a = ans();
   if (e.key === "ArrowRight") return go(st.i+1);
   if (e.key === "ArrowLeft") return go(st.i-1);
+  if (e.key === "j" || e.key === "J") { st.ja = !st.ja; save(); return render(); }
   const k = e.key.toUpperCase();
   if (["M","A","T","O"].includes(k)) { a.T = k; if (k!=="M") { delete a.S1; delete a.S2; delete a.S3; } save(); return render(); }
   const map = {"1":"1","0":"0","/":"?","?":"?"};
@@ -178,7 +189,14 @@ render();
 
 def main():
     rows = list(csv.DictReader(open(ROOT / "data/derived/label_sheet.csv")))
-    papers = [{"openalex_id": r["openalex_id"], "title": r["title"], "abstract": r["abstract"]} for r in rows]
+    ja = {}
+    tj = ROOT / "data/derived/translations_ja.jsonl"
+    if tj.exists():
+        for line in open(tj):
+            x = json.loads(line); ja[x["openalex_id"]] = x
+    papers = [{"openalex_id": r["openalex_id"], "title": r["title"], "abstract": r["abstract"],
+               "title_ja": ja.get(r["openalex_id"], {}).get("title_ja", ""),
+               "abstract_ja": ja.get(r["openalex_id"], {}).get("abstract_ja", "")} for r in rows]
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
     html = TEMPLATE.replace("__PAPERS__", js(papers)).replace("__QUESTIONS__", js(QUESTIONS))
     out = ROOT / "data/derived/label_tool.html"
