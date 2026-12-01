@@ -1,0 +1,424 @@
+# 段階1の採点軸を、決定モデルのはい／いいえ質問に分けたもの（案。2026-12-01 作成）。
+# - 1軸4問。答えは P(はい)。rev = true は「はい」が不利な質問で、採点では 1 − P を使う。
+# - 軸の点 = 1 + 4 × （その軸の質問の向きをそろえた P の平均）。1〜5 の連続値で、tools/score_themes.py にそのまま渡せる。
+# - 総合判定（HO）と混雑度（K1）は参考で、合計には使わない。
+# - 質問文は英語（決定モデルの指示の言語）。テーマの票は日本語のまま渡す。日本語の説明は note。
+# - 質問を直したら、その質問だけ取り直される（質問文のハッシュでキャッシュする）。
+# - 作り方の根拠（meta_contrib の監査で分かったこと）:
+#     1. 総合的な印象を聞かない。観察できる事実を1問に1つだけ聞く（TS の1問が文体の全問と同じだけ効いた）
+#     2. 「A であって B ではないか」の形にしない（A が無い対象が はい に寄った）。数えさせない（語数の2問は外れた）
+#     3. はい の線は質問ごとにずれる。0.5 で切らず、P をそのまま使う。水準ではなく順位を見る
+#     4. 逆向きの質問を混ぜる（どの質問にも はい と答える癖を打ち消す）
+
+preamble = """You will read a one-page sheet (in Japanese) describing a candidate research theme in economics or econometrics. \
+The team is small and uses AI agents for most of the literature review, coding, estimation and simulation; humans choose the question and check the output. \
+The goal is a paper that can be presented at a conference and published in a peer-reviewed journal, or a software library useful for data analysis. \
+Track: causal = estimating the effect of a policy or event; structural = estimating an economic model and computing counterfactuals; method = developing an estimator, test, or computational method. \
+Answer the question about this theme using the sheet and your knowledge of the economics literature."""
+
+
+# ---------------------------------------------------------------- Q
+[[q]]
+id = "Qa"
+axis = "Q"
+rev = false
+text = "If this project succeeds, would researchers outside its own narrow subfield (other applied economists or practitioners) change how they do their analysis or make decisions?"
+note = "分野外の人のやり方・判断が変わるか"
+[[q]]
+id = "Qb"
+axis = "Q"
+rev = false
+text = "Does the theme address a procedure, estimator, data practice, or belief that is currently used or held by many applied researchers?"
+note = "多くの人が使う手続き・信念を扱うか"
+[[q]]
+id = "Qc"
+axis = "Q"
+rev = false
+text = "Can the main contribution be stated in one sentence that an economist who is not a specialist in this topic would find important?"
+note = "専門外に1文で届くか"
+[[q]]
+id = "Qd"
+axis = "Q"
+rev = true
+text = "Would the result matter only to specialists who work on this exact method, model, or dataset?"
+note = "狭い専門家だけの関心か（逆）"
+
+# ---------------------------------------------------------------- N
+[[q]]
+id = "Na"
+axis = "N"
+rev = true
+text = "Is the planned contribution mainly an application of an existing, well-known method to new data, a new country, or a new period, or a small modification of an existing method?"
+note = "小幅な拡張か（逆。meta_contrib H02）"
+[[q]]
+id = "Nb"
+axis = "N"
+rev = false
+text = "Judging from the listed nearest prior studies and the stated differences, is there a clearly identifiable thing this project does that none of those studies does?"
+note = "近い研究3本との差がはっきりあるか"
+[[q]]
+id = "Nc"
+axis = "N"
+rev = true
+text = "Do the listed prior studies or competitors already carry out essentially the same study with the same design?"
+note = "同じ設計の研究が既にあるか（逆）"
+[[q]]
+id = "Nd"
+axis = "N"
+rev = false
+text = "Is a credible answer to the project's main question still missing, or are existing results in conflict?"
+note = "信頼できる答えがまだ無いか"
+
+# ---------------------------------------------------------------- R
+[[q]]
+id = "Ra"
+axis = "R"
+rev = false
+text = "If the project finds no effect, or finds that the new approach is not better than existing ones, would that result still be informative enough to publish?"
+note = "負の結果でも論文になるか"
+[[q]]
+id = "Rb"
+axis = "R"
+rev = true
+text = "Is the project interesting only if the effect is found or the new approach works well?"
+note = "うまくいったときだけ面白いか（逆）"
+[[q]]
+id = "Rc"
+axis = "R"
+rev = false
+text = "Would either possible outcome change what researchers should do in practice?"
+note = "どちらの結果でも実務が変わるか"
+[[q]]
+id = "Rd"
+axis = "R"
+rev = false
+text = "Does the plan include a benchmark, known truth, or published reference value against which either outcome can be interpreted?"
+note = "どちらの結果も読める基準があるか"
+
+# ---------------------------------------------------------------- T
+[[q]]
+id = "Ta"
+axis = "T"
+rev = false
+text = "Does the plan include a way to discriminate between competing explanations for the main result (heterogeneity, intermediate outcomes, alternative designs, counterfactuals, or simulations designed to isolate the cause)?"
+note = "競合する説明を判別できるか"
+[[q]]
+id = "Tb"
+axis = "T"
+rev = true
+text = "Would the project only be able to say whether there is an effect or whether a method performs better, without being able to say why?"
+note = "有無しか言えないか（逆）"
+[[q]]
+id = "Tc"
+axis = "T"
+rev = false
+text = "Would the project identify the conditions under which the main result holds and the conditions under which it fails?"
+note = "成り立つ条件と破れる条件を示せるか"
+[[q]]
+id = "Td"
+axis = "T"
+rev = false
+text = "Does the first project, as described, directly target a 'why' or 'under what conditions' question rather than only a 'whether' question?"
+note = "最初の一歩が「なぜ・どんな条件で」を狙うか"
+
+# ---------------------------------------------------------------- I
+[[q]]
+id = "Ia"
+axis = "I"
+rev = false
+text = "Are the key assumptions behind the main claim explicit and checkable, with falsification tests or with simulations where the truth is known?"
+note = "仮定が明確で点検できるか"
+[[q]]
+id = "Ib"
+axis = "I"
+rev = false
+text = "Is there randomization, a clear institutional source of exogenous variation, or a known ground truth against which correctness can be verified?"
+note = "無作為化・外生変動・既知の真値があるか"
+[[q]]
+id = "Ic"
+axis = "I"
+rev = true
+text = "Does the main claim rest on assumptions that are contested or that cannot be checked with the available data?"
+note = "議論の残る仮定に依るか（逆）"
+[[q]]
+id = "Id"
+axis = "I"
+rev = true
+text = "Would the evidence consist only of simulations, with neither a formal theoretical guarantee nor an application to real data?"
+note = "証拠がシミュレーションだけか（逆。meta_contrib H11）"
+
+# ---------------------------------------------------------------- W
+[[q]]
+id = "Wa"
+axis = "W"
+rev = false
+text = "Given plausible sizes of the effect or of the performance difference, would the available sample or simulation budget detect it with high probability?"
+note = "妥当な差を検出できるか"
+[[q]]
+id = "Wb"
+axis = "W"
+rev = true
+text = "Is the plausible effect or difference small relative to the noise, so that the study would likely end inconclusive?"
+note = "保留で終わりそうか（逆）"
+[[q]]
+id = "Wc"
+axis = "W"
+rev = false
+text = "If precision turns out to be insufficient, can the sample size or the number of simulation replications be increased cheaply?"
+note = "精度が足りなければ安く増やせるか"
+[[q]]
+id = "Wd"
+axis = "W"
+rev = false
+text = "Is the number of independent units that drive the inference (clusters, markets, studies, papers, experimental sessions) likely to be at least 50?"
+note = "独立な単位が50以上あるか（meta_contrib の教訓）"
+
+# ---------------------------------------------------------------- E
+[[q]]
+id = "Ea"
+axis = "E"
+rev = false
+text = "Would the results apply across several contexts, datasets, or settings rather than to one specific case?"
+note = "複数の文脈で成り立つか"
+[[q]]
+id = "Eb"
+axis = "E"
+rev = true
+text = "Is the project tied to one specific country, industry, dataset, or software or model version?"
+note = "特定の国・業種・版に縛られるか（逆）"
+[[q]]
+id = "Ec"
+axis = "E"
+rev = false
+text = "Would the method or finding be usable by researchers in more than one field of economics?"
+note = "複数の分野で使えるか"
+[[q]]
+id = "Ed"
+axis = "E"
+rev = true
+text = "Are the results likely to become obsolete within a few years as technology, model versions, or institutions change?"
+note = "数年で古くなるか（逆）"
+
+# ---------------------------------------------------------------- D
+[[q]]
+id = "Da"
+axis = "D"
+rev = false
+text = "Could the work start today using only public data or data the team generates itself?"
+note = "公開・自作データで今日始められるか"
+[[q]]
+id = "Db"
+axis = "D"
+rev = true
+text = "Does the project require an application, purchase, or approval before the necessary data can be used?"
+note = "申請・購入・承認が要るか（逆）"
+[[q]]
+id = "Dc"
+axis = "D"
+rev = false
+text = "Does the data check name specific data sources and state that the needed variables are available?"
+note = "データ名と変数の確認が書いてあるか"
+[[q]]
+id = "Dd"
+axis = "D"
+rev = true
+text = "Does the data description mention unverified points, access restrictions, or parts of the data that may be unavailable?"
+note = "未確認・制限の記述があるか（逆）"
+
+# ---------------------------------------------------------------- X
+[[q]]
+id = "Xa"
+axis = "X"
+rev = false
+text = "Can one full cycle of estimation or simulation be rerun within a few days?"
+note = "1周が数日以内か"
+[[q]]
+id = "Xb"
+axis = "X"
+rev = true
+text = "Does each iteration involve heavy computation or slow manual steps that take weeks or longer?"
+note = "1周に数週間以上かかるか（逆）"
+[[q]]
+id = "Xc"
+axis = "X"
+rev = false
+text = "Could the first substantive result be obtained within about one month?"
+note = "最初の結果が1か月で出るか"
+[[q]]
+id = "Xd"
+axis = "X"
+rev = true
+text = "Does progress depend on waiting for external events, data releases, approvals, or recruiting human participants?"
+note = "外部の待ちがあるか（逆）"
+
+# ---------------------------------------------------------------- L
+[[q]]
+id = "La"
+axis = "L"
+rev = false
+text = "Can the full replication package, including the data, be made public?"
+note = "再現パッケージを全部公開できるか"
+[[q]]
+id = "Lb"
+axis = "L"
+rev = true
+text = "Does the project use confidential individual-level, firm-level, or personal data?"
+note = "秘匿の個票を使うか（逆）"
+[[q]]
+id = "Lc"
+axis = "L"
+rev = true
+text = "Would the project need ethics review, a terms-of-use check, or a licensing check before publication?"
+note = "倫理審査・規約確認が要るか（逆）"
+[[q]]
+id = "Ld"
+axis = "L"
+rev = false
+text = "Can all data used in the project be read by an external AI service without violating any restriction?"
+note = "全データを AI に読ませてよいか"
+
+# ---------------------------------------------------------------- F
+[[q]]
+id = "Fa"
+axis = "F"
+rev = false
+text = "Is the bottleneck of the project in work that AI agents do well: organizing literature, building datasets, standard estimation, robustness checks, or simulation?"
+note = "律速が AI の得意な工程か"
+[[q]]
+id = "Fb"
+axis = "F"
+rev = true
+text = "Is the bottleneck in deep institutional knowledge, opening up a new data source, obtaining permissions, or fieldwork?"
+note = "律速が AI の苦手な工程か（逆）"
+[[q]]
+id = "Fc"
+axis = "F"
+rev = false
+text = "Does the quality of the output scale with the volume of routine work (many re-estimations, many simulation runs, many papers processed)?"
+note = "量が質になるか"
+[[q]]
+id = "Fd"
+axis = "F"
+rev = true
+text = "Does the core contribution require a new mathematical proof or a new theoretical derivation?"
+note = "新しい証明が核か（逆）"
+
+# ---------------------------------------------------------------- C
+[[q]]
+id = "Ca"
+axis = "C"
+rev = true
+text = "Is there an established software library or a well-known paper that already delivers most of the planned output?"
+note = "定番の論文・ライブラリが既にあるか（逆）"
+[[q]]
+id = "Cb"
+axis = "C"
+rev = true
+text = "Are there recent papers or preprints, listed in the sheet, from other teams working on the same question?"
+note = "同じ問いの進行中の研究があるか（逆）"
+[[q]]
+id = "Cc"
+axis = "C"
+rev = false
+text = "Do the listed competitors leave a specific gap that the first project would fill?"
+note = "競合が残した穴を最初の一歩が埋めるか"
+[[q]]
+id = "Cd"
+axis = "C"
+rev = true
+text = "Is the area moving so fast that another team is likely to publish the same result within a year?"
+note = "1年以内に先を越されそうか（逆）"
+
+# ---------------------------------------------------------------- U
+[[q]]
+id = "Ua"
+axis = "U"
+rev = false
+text = "Would the project produce a new dataset, benchmark, or codebase that the team could reuse in later projects?"
+note = "次にも使える資産ができるか"
+[[q]]
+id = "Ub"
+axis = "U"
+rev = true
+text = "Does the project rely only on data and tools that everyone already has, creating nothing reusable?"
+note = "誰もが持つものだけか（逆）"
+[[q]]
+id = "Uc"
+axis = "U"
+rev = false
+text = "Would the resulting asset be costly, in time or effort, for another team to replicate?"
+note = "他のチームが真似るのに手間がかかるか"
+[[q]]
+id = "Ud"
+axis = "U"
+rev = false
+text = "Would the asset become more valuable as more cases are added to it (for example a database or a benchmark suite)?"
+note = "足すほど価値が上がる資産か"
+
+# ---------------------------------------------------------------- O
+[[q]]
+id = "Oa"
+axis = "O"
+rev = false
+text = "Is there a specific field journal or conference where this kind of paper is regularly published?"
+note = "出す先が具体的に言えるか"
+[[q]]
+id = "Ob"
+axis = "O"
+rev = false
+text = "Does the planned output fit a recognized paper type, such as a methods paper with theory, simulation and application, a replication study, or an empirical paper with a clear identification strategy?"
+note = "認められた論文の型に合うか"
+[[q]]
+id = "Oc"
+axis = "O"
+rev = true
+text = "Would referees be likely to regard the output as a short note, a software description, or a technical report rather than a full research paper?"
+note = "短報・ソフトの説明と見られそうか（逆）"
+[[q]]
+id = "Od"
+axis = "O"
+rev = false
+text = "Could the main finding be of interest to a general-interest journal or a top field journal?"
+note = "上位誌の関心に届くか"
+
+# ---------------------------------------------------------------- S
+[[q]]
+id = "Sa"
+axis = "S"
+rev = false
+text = "Would the project produce a software tool that other researchers would use repeatedly in their own research?"
+note = "繰り返し使われる道具になるか"
+[[q]]
+id = "Sb"
+axis = "S"
+rev = true
+text = "Would the code be useful only for reproducing this one paper?"
+note = "この論文でしか使わないコードか（逆）"
+[[q]]
+id = "Sc"
+axis = "S"
+rev = false
+text = "Is there a large population of applied researchers who face the problem that the tool would solve?"
+note = "その問題に直面する人が多いか"
+[[q]]
+id = "Sd"
+axis = "S"
+rev = true
+text = "Do existing libraries already provide this functionality, so that users would have little reason to switch?"
+note = "既存ライブラリで足りるか（逆）"
+
+# ---------------------------------------------------------------- 参考（合計には使わない）
+[[q]]
+id = "K1"
+axis = "K"
+rev = false
+ref = true
+text = "Is this a crowded research area with many active researchers and potential users?"
+note = "参考: 分野の混雑度（合計には使わない）"
+[[q]]
+id = "HO"
+axis = "HO"
+rev = false
+ref = true
+text = "Overall, is this a promising first research theme for this team?"
+note = "参考: 総合判定（合計には使わない。meta_contrib の TS に当たる。分解した質問がこれを超えるかを見る）"

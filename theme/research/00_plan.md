@@ -111,3 +111,21 @@ python3 portal/build.py                  # ポータルの「星取り表」に�
 1. 別のエージェントに、テーマ名と定性情報だけを渡して再採点させる（元の点は見せない）。結果は `calibration/blind.csv`。
 2. クラスタごと・軸ごとに、元の点と再採点の差の平均を出す。差が0.5点を超える所は、人が見て直す。
 3. 直した記録を `calibration/notes.md` に残し、status を `calibrated` にする。
+
+## 決定モデルによる再採点（試行。2026-12-01）
+
+15軸を60問のはい／いいえ質問に分け、決定モデルで測り直す仕組みを足した。**正式な採点はまだ変えていない**（`DECISIONS.md` D16）。
+結果と直し方の案は `decision_scoring.md`、数値は `dm/report.md`。
+
+```sh
+python3 tools/judge_themes.py            # 票に質問を当てる → dm/predicates.csv、themes_dm.csv（キーは .env）
+python3 tools/judge_themes.py --retest 15 # 同じテーマをもう一度判定し、差を見る
+python3 tools/compare_theme_scores.py    # いまの採点と比べる → dm/report.md、dm/items.csv、dm/flags.csv
+python3 tools/score_themes.py --themes theme/research/themes_dm.csv --out theme/research/dm/scored_dm.csv --top 10
+```
+
+- 質問は `axis_questions.toml`。1軸4問。質問を直すと、その質問だけ取り直される。
+- 決定モデルには、票の事実の欄だけを渡す。元の点・`rationale`・`win_thesis` は渡さない。
+- 質問を足す・直すときの決まり: 総合的な印象を聞かない。1問で1つの事実を聞く。「A であって B ではないか」の形にしない。数えさせない。逆向きの質問を混ぜる。
+- 質問を直したら `dm/items.csv` を見る。P の標準偏差が0.05未満の質問は、何も測っていない。
+- 食い違いの一覧（`dm/flags.csv`）は、いまの点と決定モデルで軸の順位が大きくずれた所である。甘辛の補正の手順2と同じく、人が見て直す。
