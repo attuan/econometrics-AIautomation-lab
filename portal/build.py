@@ -358,6 +358,8 @@ def main():
         th.append(md_page(site, ROOT / "theme/research/if_predictor_summary.md", "theme/if_predictor.html", title="題目と要旨から IF を当てる（非公開）"))
     if (ROOT / "theme/research/contribution_types.md").exists():
         th.append(md_page(site, ROOT / "theme/research/contribution_types.md", "theme/contribution_types.html", title="評価される貢献とは何か（メタ研究の構想）"))
+    if (ROOT / "theme/research/open_problems.md").exists():
+        th.append(md_page(site, ROOT / "theme/research/open_problems.md", "theme/open_problems.html", title="未解決問題の候補20個（系譜と判定）"))
     if (ROOT / "theme/research/decision_scoring.md").exists():
         th.append(md_page(site, ROOT / "theme/research/decision_scoring.md", "theme/decision_scoring.html", title="採点軸を決定モデルで測り直す"))
     if (ROOT / "theme/research/dm/report.md").exists():
@@ -371,10 +373,10 @@ def main():
     dd_vids = set()
     if (ROOT / "deepdive/video/index.html").exists():
         dd_vids = {i for i, _, _ in copy_videos(ROOT / "deepdive", "deepdive")}
-    for src in sorted((ROOT / "deepdive").glob("T*.md")):
+    for src in sorted((ROOT / "deepdive").glob("[TP][0-9]*.md")):
         dd.append(md_page(site, src, f"deepdive/{src.stem}.html",
                           video=f"video/index.html#{src.stem}" if src.stem in dd_vids else None))
-    for i in sorted(dd_vids - {p.stem for p in (ROOT / "deepdive").glob("T*.md")}):
+    for i in sorted(dd_vids - {p.stem for p in (ROOT / "deepdive").glob("[TP][0-9]*.md")}):
         warn(f"deepdive/video/videos/{i}.js: 対応する文書 deepdive/{i}.md が無い")
     site.nav.append(("2. ディープダイブ", dd))
 

@@ -1,0 +1,57 @@
+id	track	first_author	year	title
+anderson1949	method	Anderson	1949	Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations
+bekker1994	method	Bekker	1994	Alternative Approximations to the Distributions of Instrumental Variable Estimators
+staiger1997	method	Staiger	1997	Instrumental Variables Regression with Weak Instruments
+chao2005	method	Chao	2005	Consistent Estimation with a Large Number of Weak Instruments
+andrews2007	method	Andrews	2007	Testing with many weak instruments
+hausman2012	method	Hausman	2012	Instrumental variable estimation with heteroskedasticity and many instruments
+chao2012	method	Chao	2012	Asymptotic Distribution of JIVE in a Heteroskedastic IV Regression with Many Instruments
+crudu2021	method	Crudu	2021	Inference in Instrumental Variable Models with Heteroskedasticity and Many Instruments
+mikusheva2022	method	Mikusheva	2022	Inference with Many Weak Instruments
+matsushita2024	method	Matsushita	2024	A Jackknife Lagrange Multiplier Test with Many Weak Instruments
+lim2024	method	Lim	2024	A conditional linear combination test with many weak instruments
+mikusheva2024	method	Mikusheva	2024	Weak identification with many instruments
+ayyar2025	method	Ayyar	2025	Conditional likelihood ratio test with many weak instruments
+yap2024	method	Yap	2024	Inference with Many Weak Instruments and Heterogeneity
+dovi2024	method	Dovì	2024	A Ridge-Regularized Jackknifed Anderson-Rubin Test
+boot2025	method	Boot	2025	Identification- and many moment-robust inference via invariant moment conditions
+moreira2003	method	Moreira	2003	A Conditional Likelihood Ratio Test for Structural Models
+kleibergen2002	method	Kleibergen	2002	Pivotal Statistics for Testing Structural Parameters in Instrumental Variables Regression
+kleibergen2005	method	Kleibergen	2005	Testing Parameters in GMM Without Assuming that They Are Identified
+andrews2006	method	Andrews	2006	Optimal Two-Sided Invariant Similar Tests for Instrumental Variables Regression
+andrews2016b	method	Andrews	2016	Conditional Linear Combination Tests for Weakly Identified Models
+andrews2016	method	Andrews	2016	Conditional Inference With a Functional Nuisance Parameter
+moreira2017	method	Moreira	2017	Optimal Invariant Tests in an Instrumental Variables Regression With Heteroskedastic and Autocorrelated Errors
+moreira2019	method	Moreira	2019	Optimal two-sided tests for instrumental variables regression with heteroskedastic and autocorrelated errors
+andrews2019a	method	Andrews	2019	Weak Instruments in Instrumental Variables Regression: Theory and Practice
+andrews2019d	method	Andrews	2019	On optimal inference in the linear IV model
+vandesijpe2023	method	Van de Sijpe	2023	On the power of the conditional likelihood ratio and related tests for weak-instrument robust inference
+elliott2015	method	Elliott	2015	Nearly Optimal Tests When a Nuisance Parameter Is Present Under the Null Hypothesis
+ketz2025	method	Ketz	2025	Numerical Analysis of Test Optimality
+moreira2026	method	Moreira	2026	Power Bounds and Efficiency Loss for Asymptotically Optimal Tests in IV Regression
+mickey1966	method	Mickey	1966	Bounds on the Distribution Functions of the Behrens-Fisher Statistic
+bakirov1998	method	Bakirov	1998	Nonhomogeneous samples in the Behrens-Fisher problem
+bakirov2006	method	Bakirov	2006	Student's t-test for Gaussian scale mixtures
+szekely2006	method	Székely	2006	Student's t-test for scale mixture errors
+ibragimov2010	method	Ibragimov	2010	t-Statistic Based Correlation and Heterogeneity Robust Inference
+bester2011	method	Bester	2011	Inference with dependent data using cluster covariance estimators
+ibragimov2016	method	Ibragimov	2016	Inference with Few Heterogeneous Clusters
+canay2017	method	Canay	2017	Randomization Tests Under an Approximate Symmetry Assumption
+hagemann2019	method	Hagemann	2019	Permutation inference with a finite number of heterogeneous clusters
+potscher2025	method	Pötscher	2025	Valid Heteroskedasticity Robust Testing
+potscher2026	method	Pötscher	2026	A necessary and sufficient condition for size controllability of heteroskedasticity robust test statistics
+muller2025	method	Müller	2025	A More Robust t-Test
+alvarez2025	method	Alvarez	2025	Inference with few treated units
+edelman2025	method	Edelman	2025	Worst-case Nonparametric Bounds for the Student T-statistic
+aldous1981	method	Aldous	1981	Representations for partially exchangeable arrays of random variables
+cameron2011	method	Cameron	2011	Robust Inference With Multiway Clustering
+thompson2011	method	Thompson	2011	Simple formulas for standard errors that cluster by both firm and time
+menzel2021	method	Menzel	2021	Bootstrap With Cluster-Dependence in Two or More Dimensions
+davezies2021	method	Davezies	2021	Empirical process results for exchangeable arrays
+mackinnon2021	method	MacKinnon	2021	Wild Bootstrap and Asymptotic Inference With Multiway Clustering
+chiang2023	method	Chiang	2023	On Using The Two-Way Cluster-Robust Standard Errors
+chiang2024	method	Chiang	2024	Standard Errors for Two-Way Clustering with Serially Correlated Time Effects
+yap2025	method	Yap	2025	Asymptotic theory for two-way clustering
+mackinnon2024	method	MacKinnon	2024	Jackknife inference with two-way clustering
+davezies2025	method	Davezies	2025	Analytic inference with two-way clustering
+hounyo2026	method	Hounyo	2026	Uniform Inference for Two-Way Clustered Data

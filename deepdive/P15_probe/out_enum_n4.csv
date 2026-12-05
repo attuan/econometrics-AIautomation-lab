@@ -1,0 +1,180 @@
+id,family,k,orbit_size,covers,connected,dim,vertices,facets,T,BM,IBM,REG,O,other_inequalities
+0,ab,1,6,False,True,1,2,2,2,0,0,0,0,
+1,abc,1,4,False,True,2,3,3,3,0,0,0,0,
+2,abcd,1,1,True,True,3,4,4,4,0,0,0,0,
+3,ab ac,2,12,False,True,2,4,4,4,0,0,0,0,
+4,ad bc,2,3,True,False,2,4,4,4,0,0,0,0,
+5,ab abc,2,12,False,True,3,4,4,2,0,2,0,0,
+6,ad abc,2,12,True,True,3,6,5,5,0,0,0,0,
+7,abc abd,2,6,True,True,4,7,8,6,0,0,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+8,ab abcd,2,6,True,True,4,6,6,4,0,0,2,0,
+9,abc abcd,2,4,True,True,5,6,6,3,3,0,0,0,
+10,ab ac ad,3,4,True,True,3,8,6,6,0,0,0,0,
+11,ab ac bc,3,4,False,True,3,6,8,6,0,0,0,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+12,ab ad bc,3,12,True,True,3,8,6,6,0,0,0,0,
+13,ab ac abc,3,12,False,True,4,5,5,1,0,4,0,0,
+14,ab ad abc,3,24,True,True,4,8,6,4,0,2,0,0,
+15,ad bc abc,3,12,True,True,4,8,6,4,0,2,0,0,
+16,ad bd abc,3,12,True,True,4,10,9,7,0,0,0,2,p(a|ab) + p(c|ac) + p(b|bcd) + p(d|bcd) >= 1 (x2)
+17,ab abc abd,3,6,True,True,5,8,8,4,0,4,0,0,
+18,ac abc abd,3,24,True,True,5,9,9,5,0,2,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+19,cd abc abd,3,6,True,True,5,10,16,8,0,0,0,8,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4)
+20,abc abd acd,3,4,True,True,6,10,27,9,0,0,0,18,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6)
+21,ab ac abcd,3,12,True,True,5,9,8,4,0,0,4,0,
+22,ad bc abcd,3,3,True,True,5,8,8,4,0,0,4,0,
+23,ab abc abcd,3,12,True,True,6,8,8,3,3,2,0,0,
+24,ad abc abcd,3,12,True,True,6,8,8,3,3,0,2,0,
+25,abc abd abcd,3,6,True,True,7,8,8,2,6,0,0,0,
+26,ab ac ad bc,4,12,True,True,4,12,10,8,0,0,0,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+27,ac ad bc bd,4,3,True,True,4,14,10,8,0,0,0,2,p(a|ab) + p(c|ac) + p(b|bd) + p(d|cd) >= 1 (x2)
+28,ab ac ad abc,4,12,True,True,5,10,7,3,0,4,0,0,
+29,ab ac bc abc,4,4,False,True,5,6,6,0,0,6,0,0,
+30,ab ad bc abc,4,24,True,True,5,10,7,3,0,4,0,0,
+31,ab ad bd abc,4,12,True,True,5,12,10,6,0,2,0,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+32,ac ad bd abc,4,24,True,True,5,13,10,6,0,2,0,2,p(a|ab) + p(c|ac) + p(b|bcd) + p(d|bcd) >= 1 (x2)
+33,ad bd cd abc,4,4,True,True,5,15,18,9,0,0,0,9,p(a|ab) + p(c|ac) + p(b|bcd) + p(d|bcd) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bcd) >= 1 (x3)
+34,ab ac abc abd,4,24,True,True,6,10,9,3,0,6,0,0,
+35,ac ad abc abd,4,12,True,True,6,12,10,4,0,4,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+36,ac bc abc abd,4,12,True,True,6,11,10,4,0,4,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+37,ad bc abc abd,4,12,True,True,6,11,10,4,0,4,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+38,ab cd abc abd,4,6,True,True,6,12,16,6,0,4,0,6,p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2)
+39,ac cd abc abd,4,24,True,True,6,13,17,7,0,2,0,8,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2)
+40,ab abc abd acd,4,12,True,True,7,12,26,7,0,4,0,15,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x1)
+41,bc abc abd acd,4,12,True,True,7,12,28,8,0,2,0,18,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x6)
+42,abc abd acd bcd,4,1,True,True,8,12,81,12,0,0,0,69,p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x24) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x12) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(c|acd) + p(d|bcd) >= 1 (x3)
+43,ab ac ad abcd,4,4,True,True,6,13,10,4,0,0,6,0,
+44,ab ac bc abcd,4,4,True,True,6,12,12,4,0,0,6,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+45,ab ad bc abcd,4,12,True,True,6,12,10,4,0,0,6,0,
+46,ab ac abc abcd,4,12,True,True,7,10,10,3,3,4,0,0,
+47,ab ad abc abcd,4,24,True,True,7,11,10,3,3,2,2,0,
+48,ad bc abc abcd,4,12,True,True,7,10,10,3,3,2,2,0,
+49,ad bd abc abcd,4,12,True,True,7,11,10,3,3,0,4,0,
+50,ab abc abd abcd,4,6,True,True,8,10,10,2,8,0,0,0,
+51,ac abc abd abcd,4,24,True,True,8,10,10,2,6,2,0,0,
+52,cd abc abd abcd,4,6,True,True,8,10,10,2,6,0,2,0,
+53,abc abd acd abcd,4,4,True,True,9,10,10,1,9,0,0,0,
+54,ab ac ad bc bd,5,6,True,True,5,18,14,10,0,0,0,4,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x4)
+55,ab ac ad bc abc,5,12,True,True,6,12,8,2,0,6,0,0,
+56,ab ac ad bd abc,5,24,True,True,6,15,11,5,0,4,0,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+57,ac ad bc bd abc,5,12,True,True,6,16,11,5,0,4,0,2,p(a|ab) + p(c|ac) + p(b|bcd) + p(d|bcd) >= 1 (x2)
+58,ab ad bd cd abc,5,12,True,True,6,18,19,8,0,2,0,9,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bcd) >= 1 (x3)
+59,ab ac ad abc abd,5,12,True,True,7,13,10,2,0,8,0,0,
+60,ab ac bc abc abd,5,12,True,True,7,12,10,2,0,8,0,0,
+61,ab ad bc abc abd,5,12,True,True,7,12,10,2,0,8,0,0,
+62,ac ad bc abc abd,5,24,True,True,7,14,11,3,0,6,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+63,ab ac cd abc abd,5,24,True,True,7,15,17,5,0,6,0,6,p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2)
+64,ac ad cd abc abd,5,12,True,True,7,16,22,6,0,4,0,12,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+65,ac bc cd abc abd,5,12,True,True,7,16,18,6,0,4,0,8,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2)
+66,ad bc cd abc abd,5,12,True,True,7,16,18,6,0,4,0,8,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4)
+67,ab ac abc abd acd,5,12,True,True,8,14,25,5,0,8,0,12,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+68,ab bc abc abd acd,5,24,True,True,8,14,27,6,0,6,0,15,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x1)
+69,ad bc abc abd acd,5,12,True,True,8,14,27,6,0,6,0,15,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x1)
+70,bc bd abc abd acd,5,12,True,True,8,15,29,7,0,4,0,18,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x6)
+71,ab abc abd acd bcd,5,6,True,True,9,14,78,10,0,4,0,64,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x20) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x10) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|abc) + p(b|abd) + p(c|acd) + p(d|bcd) >= 1 (x2)
+72,ab ac ad bc abcd,5,12,True,True,7,16,14,4,0,0,8,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+73,ac ad bc bd abcd,5,3,True,True,7,16,12,4,0,0,8,0,
+74,ab ac ad abc abcd,5,12,True,True,8,14,12,3,3,4,2,0,
+75,ab ac bc abc abcd,5,4,True,True,8,12,12,3,3,6,0,0,
+76,ab ad bc abc abcd,5,24,True,True,8,13,12,3,3,4,2,0,
+77,ab ad bd abc abcd,5,12,True,True,8,14,14,3,3,2,4,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|abcd) >= 2 (x2)
+78,ac ad bd abc abcd,5,24,True,True,8,14,12,3,3,2,4,0,
+79,ad bd cd abc abcd,5,4,True,True,8,15,12,3,3,0,6,0,
+80,ab ac abc abd abcd,5,24,True,True,9,12,12,2,8,2,0,0,
+81,ac ad abc abd abcd,5,12,True,True,9,13,12,2,6,4,0,0,
+82,ac bc abc abd abcd,5,12,True,True,9,12,12,2,6,4,0,0,
+83,ad bc abc abd abcd,5,12,True,True,9,12,12,2,6,4,0,0,
+84,ab cd abc abd abcd,5,6,True,True,9,12,12,2,8,0,2,0,
+85,ac cd abc abd abcd,5,24,True,True,9,13,12,2,6,2,2,0,
+86,ab abc abd acd abcd,5,12,True,True,10,12,12,1,11,0,0,0,
+87,bc abc abd acd abcd,5,12,True,True,10,12,12,1,9,2,0,0,
+88,abc abd acd bcd abcd,5,1,True,True,11,12,12,0,12,0,0,0,
+89,ab ac ad bc bd cd,6,1,True,True,6,24,20,12,0,0,0,8,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x8)
+90,ab ac ad bc bd abc,6,12,True,True,7,18,12,4,0,6,0,2,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+91,ab ac ad bd cd abc,6,12,True,True,7,21,21,7,0,4,0,10,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(b|bcd) + p(d|bcd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bcd) >= 1 (x3) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(d|bcd) >= 2 (x1)
+92,ab ac ad bc abc abd,6,24,True,True,8,15,11,1,0,10,0,0,
+93,ac ad bc bd abc abd,6,6,True,True,8,17,12,2,0,8,0,2,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2)
+94,ab ac ad cd abc abd,6,12,True,True,8,18,22,4,0,8,0,10,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2)
+95,ab ac bc cd abc abd,6,12,True,True,8,18,18,4,0,8,0,6,p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4)
+96,ab ad bc cd abc abd,6,12,True,True,8,18,18,4,0,8,0,6,p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4)
+97,ac ad bc cd abc abd,6,24,True,True,8,19,23,5,0,6,0,12,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2)
+98,ab ac ad abc abd acd,6,4,True,True,9,16,25,3,0,12,0,10,p(a|ab) + p(c|bc) + p(d|bd) + p(b|abc) + p(b|abd) + p(b|bcd) >= 2 (x1) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x3)
+99,ab ac bc abc abd acd,6,12,True,True,9,16,26,4,0,10,0,12,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x2)
+100,ab ad bc abc abd acd,6,24,True,True,9,16,26,4,0,10,0,12,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2)
+101,ab bc bd abc abd acd,6,12,True,True,9,17,28,5,0,8,0,15,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x1)
+102,ac bc bd abc abd acd,6,24,True,True,9,17,28,5,0,8,0,15,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x1)
+103,bc bd cd abc abd acd,6,4,True,True,9,18,46,6,0,6,0,34,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + p(c|bcd) >= 3 (x6) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x6) ; p(a|ab) + p(c|ac) + p(b|bc) + 2*p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + 2*p(c|bcd) + p(d|bcd) >= 4 (x2)
+104,ab ac abc abd acd bcd,6,12,True,True,10,16,75,8,0,8,0,59,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x4) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x8) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x16) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|abc) + p(b|abd) + p(c|acd) + p(d|bcd) >= 1 (x1)
+105,ad bc abc abd acd bcd,6,3,True,True,10,16,76,8,0,8,0,60,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x4) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x16) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x8) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|abc) + p(b|abd) + p(c|acd) + p(d|bcd) >= 1 (x2)
+106,ab ac ad bc bd abcd,6,6,True,True,8,20,20,4,0,0,10,6,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x4) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(d|abcd) >= 2 (x2)
+107,ab ac ad bc abc abcd,6,12,True,True,9,16,14,3,3,6,2,0,
+108,ab ac ad bd abc abcd,6,24,True,True,9,17,16,3,3,4,4,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|abcd) >= 2 (x2)
+109,ac ad bc bd abc abcd,6,12,True,True,9,17,14,3,3,4,4,0,
+110,ab ad bd cd abc abcd,6,12,True,True,9,18,16,3,3,2,6,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|abcd) >= 2 (x2)
+111,ab ac ad abc abd abcd,6,12,True,True,10,15,14,2,8,4,0,0,
+112,ab ac bc abc abd abcd,6,12,True,True,10,14,14,2,8,4,0,0,
+113,ab ad bc abc abd abcd,6,12,True,True,10,14,14,2,8,4,0,0,
+114,ac ad bc abc abd abcd,6,24,True,True,10,15,14,2,6,6,0,0,
+115,ab ac cd abc abd abcd,6,24,True,True,10,15,14,2,8,2,2,0,
+116,ac ad cd abc abd abcd,6,12,True,True,10,16,16,2,6,4,2,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(a|abcd) + p(c|abcd) >= 3 (x2)
+117,ac bc cd abc abd abcd,6,12,True,True,10,16,14,2,6,4,2,0,
+118,ad bc cd abc abd abcd,6,12,True,True,10,16,14,2,6,4,2,0,
+119,ab ac abc abd acd abcd,6,12,True,True,11,14,14,1,13,0,0,0,
+120,ab bc abc abd acd abcd,6,24,True,True,11,14,14,1,11,2,0,0,
+121,ad bc abc abd acd abcd,6,12,True,True,11,14,14,1,11,2,0,0,
+122,bc bd abc abd acd abcd,6,12,True,True,11,15,14,1,9,4,0,0,
+123,ab abc abd acd bcd abcd,6,6,True,True,12,14,14,0,14,0,0,0,
+124,ab ac ad bc bd cd abc,7,4,True,True,8,24,24,6,0,6,0,12,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bcd) >= 1 (x3) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(d|bcd) >= 2 (x3)
+125,ab ac ad bc bd abc abd,7,6,True,True,9,18,12,0,0,12,0,0,
+126,ab ac ad bc cd abc abd,7,24,True,True,9,21,23,3,0,10,0,10,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2)
+127,ac ad bc bd cd abc abd,7,6,True,True,9,22,30,4,0,8,0,18,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x4) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(b|abc) + p(c|abc) + p(d|bcd) >= 3 (x2)
+128,ab ac ad bc abc abd acd,7,12,True,True,10,18,26,2,0,14,0,10,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x3) ; p(a|ab) + p(c|bc) + p(d|bd) + p(b|abc) + p(b|abd) + p(b|bcd) >= 2 (x1)
+129,ab ac bc bd abc abd acd,7,24,True,True,10,19,27,3,0,12,0,12,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x2)
+130,ac ad bc bd abc abd acd,7,12,True,True,10,19,27,3,0,12,0,12,p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2)
+131,ab bc bd cd abc abd acd,7,12,True,True,10,20,43,4,0,10,0,29,p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x1) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bc) + p(b|abd) + p(a|acd) + p(c|bcd) + p(d|bcd) >= 3 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + p(c|bcd) >= 3 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) + 2*p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + 2*p(c|bcd) + p(d|bcd) >= 4 (x2)
+132,ab ac ad abc abd acd bcd,7,4,True,True,11,18,72,6,0,12,0,54,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x12) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6)
+133,ab ac bc abc abd acd bcd,7,4,True,True,11,18,72,6,0,12,0,54,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x12) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6)
+134,ab ad bc abc abd acd bcd,7,12,True,True,11,18,73,6,0,12,0,55,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x12) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(c|acd) + p(d|bcd) >= 1 (x1)
+135,ab ac ad bc bd cd abcd,7,1,True,True,9,24,36,4,0,0,12,20,p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x8) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(d|abcd) >= 2 (x12)
+136,ab ac ad bc bd abc abcd,7,12,True,True,10,20,18,3,3,6,4,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|abcd) >= 2 (x2)
+137,ab ac ad bd cd abc abcd,7,12,True,True,10,21,22,3,3,4,6,6,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|abcd) >= 2 (x4) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + 2*p(b|abc) + 2*p(c|abc) + 2*p(a|abcd) + p(d|abcd) >= 4 (x1) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(d|bcd) + p(b|abcd) + p(c|abcd) + p(d|abcd) >= 3 (x1)
+138,ab ac ad bc abc abd abcd,7,24,True,True,11,17,16,2,8,6,0,0,
+139,ac ad bc bd abc abd abcd,7,6,True,True,11,18,16,2,6,8,0,0,
+140,ab ac ad cd abc abd abcd,7,12,True,True,11,18,18,2,8,4,2,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(a|abcd) + p(c|abcd) >= 3 (x2)
+141,ab ac bc cd abc abd abcd,7,12,True,True,11,18,16,2,8,4,2,0,
+142,ab ad bc cd abc abd abcd,7,12,True,True,11,18,16,2,8,4,2,0,
+143,ac ad bc cd abc abd abcd,7,24,True,True,11,19,18,2,6,6,2,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(a|abcd) + p(c|abcd) >= 3 (x2)
+144,ab ac ad abc abd acd abcd,7,4,True,True,12,16,16,1,15,0,0,0,
+145,ab ac bc abc abd acd abcd,7,12,True,True,12,16,16,1,13,2,0,0,
+146,ab ad bc abc abd acd abcd,7,24,True,True,12,16,16,1,13,2,0,0,
+147,ab bc bd abc abd acd abcd,7,12,True,True,12,17,16,1,11,4,0,0,
+148,ac bc bd abc abd acd abcd,7,24,True,True,12,17,16,1,11,4,0,0,
+149,bc bd cd abc abd acd abcd,7,4,True,True,12,18,18,1,9,6,0,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(c|bcd) + p(d|bcd) + p(a|abcd) + p(b|abcd) + p(c|abcd) >= 4 (x2)
+150,ab ac abc abd acd bcd abcd,7,12,True,True,13,16,16,0,16,0,0,0,
+151,ad bc abc abd acd bcd abcd,7,3,True,True,13,16,16,0,16,0,0,0,
+152,ab ac ad bc bd cd abc abd,8,6,True,True,10,24,30,2,0,12,0,16,p(a|ab) + p(c|acd) + p(b|bcd) + p(d|bcd) >= 1 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x4) ; p(a|ab) + p(c|acd) + p(d|acd) + p(b|bcd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x4) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(b|abc) + p(c|abc) + p(d|bcd) >= 3 (x2)
+153,ab ac ad bc bd abc abd acd,8,12,True,True,11,21,27,1,0,16,0,10,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x3) ; p(a|ab) + p(c|bc) + p(d|bd) + p(b|abc) + p(b|abd) + p(b|bcd) >= 2 (x1)
+154,ab ac bc bd cd abc abd acd,8,12,True,True,11,22,40,2,0,14,0,24,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bc) + p(b|abd) + p(a|acd) + p(c|bcd) + p(d|bcd) >= 3 (x4) ; p(a|ab) + p(c|ac) + p(b|bc) + 2*p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + 2*p(c|bcd) + p(d|bcd) >= 4 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + p(c|bcd) >= 3 (x2) ; p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x2)
+155,ab ac ad bc abc abd acd bcd,8,12,True,True,12,20,72,4,0,16,0,52,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x8) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x8) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bc) + p(b|abd) + p(a|acd) + p(c|bcd) + p(d|bcd) >= 3 (x2)
+156,ac ad bc bd abc abd acd bcd,8,3,True,True,12,20,73,4,0,16,0,53,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x8) ; p(a|abc) + p(b|abd) + p(c|acd) + p(d|bcd) >= 1 (x1) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x8) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x4) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(b|bd) + p(d|cd) + p(b|abc) + p(d|abd) + p(a|acd) + p(c|bcd) >= 3 (x2)
+157,ab ac ad bc bd cd abc abcd,8,4,True,True,11,24,30,3,3,6,6,12,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|abcd) >= 2 (x6) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + p(d|bcd) + p(b|abcd) + p(c|abcd) + p(d|abcd) >= 3 (x3) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + 2*p(b|abc) + 2*p(c|abc) + 2*p(a|abcd) + p(d|abcd) >= 4 (x3)
+158,ab ac ad bc bd abc abd abcd,8,6,True,True,12,20,18,2,8,8,0,0,
+159,ab ac ad bc cd abc abd abcd,8,24,True,True,12,21,20,2,8,6,2,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(a|abcd) + p(c|abcd) >= 3 (x2)
+160,ac ad bc bd cd abc abd abcd,8,6,True,True,12,22,24,2,6,8,2,6,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(a|abcd) + p(c|abcd) >= 3 (x4) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + 2*p(b|abc) + 2*p(c|abc) + p(d|bcd) + p(a|abcd) >= 4 (x2)
+161,ab ac ad bc abc abd acd abcd,8,12,True,True,13,18,18,1,15,2,0,0,
+162,ab ac bc bd abc abd acd abcd,8,24,True,True,13,19,18,1,13,4,0,0,
+163,ac ad bc bd abc abd acd abcd,8,12,True,True,13,19,18,1,13,4,0,0,
+164,ab bc bd cd abc abd acd abcd,8,12,True,True,13,20,20,1,11,6,0,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(c|bcd) + p(d|bcd) + p(a|abcd) + p(b|abcd) + p(c|abcd) >= 4 (x2)
+165,ab ac ad abc abd acd bcd abcd,8,4,True,True,14,18,18,0,18,0,0,0,
+166,ab ac bc abc abd acd bcd abcd,8,4,True,True,14,18,18,0,18,0,0,0,
+167,ab ad bc abc abd acd bcd abcd,8,12,True,True,14,18,18,0,18,0,0,0,
+168,ab ac ad bc bd cd abc abd acd,9,4,True,True,12,24,38,0,0,18,0,20,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x6) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x3) ; p(a|ab) + p(c|ac) + p(b|bc) + 2*p(b|abd) + p(d|abd) + 2*p(a|acd) + p(d|acd) + 2*p(c|bcd) + p(d|bcd) >= 4 (x2) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bc) + p(b|abd) + p(a|acd) + p(c|bcd) + p(d|bcd) >= 3 (x6) ; p(a|ab) + p(c|ac) + p(b|bc) >= 1 (x2) ; p(a|ab) + p(c|bc) + p(d|bd) + p(b|abc) + p(b|abd) + p(b|bcd) >= 2 (x1)
+169,ab ac ad bc bd abc abd acd bcd,9,6,True,True,13,22,78,2,0,20,0,56,p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x10) ; p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|acd) >= 1 (x2) ; p(a|abc) + p(b|abc) + p(c|acd) + p(d|bcd) >= 1 (x4) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(b|bd) + p(d|cd) + p(b|abc) + p(d|abd) + p(a|acd) + p(c|bcd) >= 3 (x2) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bc) + p(b|abd) + p(a|acd) + p(c|bcd) + p(d|bcd) >= 3 (x8)
+170,ab ac ad bc bd cd abc abd abcd,9,6,True,True,13,24,26,2,8,8,2,6,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(a|abcd) + p(c|abcd) >= 3 (x4) ; p(a|ab) + p(a|ac) + p(d|ad) + p(b|bd) + p(c|cd) + 2*p(b|abc) + 2*p(c|abc) + p(d|bcd) + p(a|abcd) >= 4 (x2)
+171,ab ac ad bc bd abc abd acd abcd,9,12,True,True,14,21,20,1,15,4,0,0,
+172,ab ac bc bd cd abc abd acd abcd,9,12,True,True,14,22,22,1,13,6,0,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(c|bcd) + p(d|bcd) + p(a|abcd) + p(b|abcd) + p(c|abcd) >= 4 (x2)
+173,ab ac ad bc abc abd acd bcd abcd,9,12,True,True,15,20,20,0,20,0,0,0,
+174,ac ad bc bd abc abd acd bcd abcd,9,3,True,True,15,20,20,0,20,0,0,0,
+175,ab ac ad bc bd cd abc abd acd bcd,10,1,True,True,14,24,96,0,0,24,0,72,p(a|abc) + p(b|abc) + p(d|abd) + p(c|acd) >= 1 (x24) ; p(a|ab) + p(b|abc) + p(c|abc) + p(b|abd) + p(d|abd) + p(a|acd) >= 2 (x12) ; p(a|abc) + p(b|abd) + p(d|acd) + p(c|bcd) >= 1 (x6) ; p(a|ab) + p(c|ac) + p(d|ad) + p(b|bc) + p(b|abd) + p(a|acd) + p(c|bcd) + p(d|bcd) >= 3 (x24) ; p(a|ab) + p(c|ac) + p(b|bd) + p(d|cd) + p(b|abc) + p(d|abd) + p(a|acd) + p(c|bcd) >= 3 (x6)
+176,ab ac ad bc bd cd abc abd acd abcd,10,4,True,True,15,24,24,1,15,6,0,2,p(a|ab) + p(c|ac) + p(b|bc) + p(b|abd) + p(d|abd) + p(a|acd) + p(d|acd) + p(c|bcd) + p(d|bcd) + p(a|abcd) + p(b|abcd) + p(c|abcd) >= 4 (x2)
+177,ab ac ad bc bd abc abd acd bcd abcd,10,6,True,True,16,22,22,0,22,0,0,0,
+178,ab ac ad bc bd cd abc abd acd bcd abcd,11,1,True,True,17,24,24,0,24,0,0,0,

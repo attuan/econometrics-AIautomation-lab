@@ -1,0 +1,53 @@
+id	track	first_author	year	title
+wald1949	method	Wald	1949	Statistical Decision Functions
+savage1951	method	Savage	1951	The Theory of Statistical Decision
+manski2004	method	Manski	2004	Statistical Treatment Rules for Heterogeneous Populations
+schlag2006	method	Schlag	2006	Eleven - Tests Needed for a Recommendation
+stoye2009	method	Stoye	2009	Minimax regret treatment choice with finite samples
+hirano2009	method	Hirano	2009	Asymptotics for Statistical Treatment Rules
+stoye2012	method	Stoye	2012	Minimax regret treatment choice with covariates or with limited validity of experiments
+tetenov2012	method	Tetenov	2012	Statistical treatment choice based on asymmetric minimax regret criteria
+kitagawa2018	method	Kitagawa	2018	Who Should Be Treated? Empirical Welfare Maximization Methods for Treatment Choice
+yata2021	method	Yata	2021	Optimal Decision Rules Under Partial Identification
+ishihara2021	method	Ishihara	2021	Evidence Aggregation for Treatment Choice
+kitagawa2022	method	Kitagawa	2022	Treatment Choice with Nonlinear Regret
+montielolea2023	method	Montiel Olea	2023	Decision Theory for Treatment Choice Problems with Partial Identification
+chen2025c	method	Chen	2025	A Note on Minimax Regret Rules with Multiple Treatments in Finite Samples
+guggenberger2025	method	Guggenberger	2025	On the numerical approximation of minimax regret rules via fictitious play
+aradillas2025	method	Aradillas Fernández	2025	Epsilon-Minimax Solutions of Statistical Decision Problems
+qiu2026	method	Qiu	2026	Statistical Decisions and Partial Identification: With Application to Boundary Discontinuity Design
+pearl1995	method	Pearl	1995	On the Testability of Causal Models with Latent and Instrumental Variables
+imbens1994	method	Imbens	1994	Identification and Estimation of Local Average Treatment Effects
+balke1997	method	Balke	1997	Bounds on Treatment Effects from Studies with Imperfect Compliance
+bonet2001	method	Bonet	2001	Instrumentality Tests Revisited
+heckman2005	method	Heckman	2005	Structural Equations, Treatment Effects, and Econometric Policy Evaluation
+kitagawa2015	method	Kitagawa	2015	A Test for Instrument Validity
+huber2015	method	Huber	2015	Testing instrument validity for LATE identification based on inequality moment constraints
+mourifie2017	method	Mourifié	2017	Testing Local Average Treatment Effect Assumptions
+kedagni2020	method	Kédagni	2020	Generalized instrumental inequalities: testing the instrumental variable independence assumption
+sun2023	method	Sun	2023	Instrument validity for heterogeneous causal effects
+kwon2024	method	Kwon	2024	Testing Mechanisms
+bai2024b	method	Bai	2024	Sharp Testable Implications of Encouragement Designs
+kaido2025	method	Kaido	2025	Testing Exclusion and Shape Restrictions in Potential Outcomes Models
+miranda2026	method	Miranda	2026	On the falsification of instrumental variable models for heterogeneous treatment effects
+angrist1995	method	Angrist	1995	Two-Stage Least Squares Estimation of Average Causal Effects in Models with Variable Treatment Intensity
+heckman2006	method	Heckman	2006	Understanding Instrumental Variables in Models with Essential Heterogeneity
+kirkeboen2016	method	Kirkeboen	2016	Field of Study, Earnings, and Self-Selection
+heckman2018	method	Heckman	2018	Unordered Monotonicity
+lee2018	method	Lee	2018	Identifying Effects of Multivalued Treatments
+mogstad2021	method	Mogstad	2021	The Causal Interpretation of Two-Stage Least Squares with Multiple Instrumental Variables
+goff2024	method	Goff	2024	A vector monotonicity assumption for multiple instruments
+bhuller2024	method	Bhuller	2024	2SLS with multiple treatments
+bai2024	method	Bai	2024	On the Identifying Power of Monotonicity for Average Treatment Effects
+navjeevan2026	method	Navjeevan	2026	Identification in Instrumental Variables Models: The Central Role of Abadie's Kappa
+artstein1983	structural	Artstein	1983	Distributions of random sets and random selections
+tamer2003	structural	Tamer	2003	Incomplete Simultaneous Discrete Response Model with Multiple Equilibria
+ciliberto2009	structural	Ciliberto	2009	Market Structure and Multiple Equilibria in Airline Markets
+galichon2011	structural	Galichon	2011	Set Identification in Models with Multiple Equilibria
+beresteanu2011	structural	Beresteanu	2011	Sharp Identification Regions in Models With Convex Moment Predictions
+chesher2017	structural	Chesher	2017	Generalized Instrumental Variable Models
+luo2017	structural	Luo	2017	Core Determining Class and Inequality Selection
+luo2018	structural	Luo	2018	Identifying and Computing the Exact Core-Determining Class
+bontemps2020	structural	Bontemps	2020	A geometric approach to inference in set-identified entry games
+molinari2020	structural	Molinari	2020	Microeconometrics with partial identification
+luo2025	structural	Luo	2025	Selecting Inequalities for Sharp Identification in Models with Set-Valued Predictions

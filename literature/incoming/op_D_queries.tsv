@@ -1,0 +1,48 @@
+id	track	first_author	year	title
+hotz1993	structural	Hotz	1993	Conditional Choice Probabilities and the Estimation of Dynamic Models
+aguirregabiria2002	structural	Aguirregabiria	2002	Swapping the Nested Fixed Point Algorithm: A Class of Estimators for Discrete Markov Decision Models
+aguirregabiria2007	structural	Aguirregabiria	2007	Sequential Estimation of Dynamic Discrete Games
+pesendorfer2008	structural	Pesendorfer	2008	Asymptotic Least Squares Estimators for Dynamic Games
+pesendorfer2010	structural	Pesendorfer	2010	Sequential Estimation of Dynamic Discrete Games: A Comment
+kasahara2012	structural	Kasahara	2012	Sequential Estimation of Structural Models With a Fixed Point Constraint
+egesdal2015	structural	Egesdal	2015	Estimating dynamic discrete-choice games of incomplete information
+aguirregabiria2021	structural	Aguirregabiria	2021	Imposing equilibrium restrictions in the estimation of dynamic discrete games
+aguirregabiria2021b	structural	Aguirregabiria	2021	Dynamic games in empirical industrial organization
+bugni2021	structural	Bugni	2021	On the iterated estimation of dynamic discrete choice games
+dearing2025	structural	Dearing	2025	Efficient and Convergent Sequential Pseudo-Likelihood Estimation of Dynamic Discrete Games
+chen2026c	structural	Chen	2026	Sequential Estimation of Dynamic Discrete Choice Models with Unobserved Heterogeneity
+berry1994	structural	Berry	1994	Estimating Discrete-Choice Models of Product Differentiation
+berry1995	structural	Berry	1995	Automobile Prices in Market Equilibrium
+berry2014	structural	Berry	2014	Identification in Differentiated Products Markets Using Market Level Data
+fox2012	structural	Fox	2012	The random coefficients logit model is identified
+fox2016	structural	Fox	2016	Nonparametric identification and estimation of random coefficients in multinomial choice models
+wang2023	structural	Wang	2023	Sieve BLP: A semi-nonparametric model of demand for differentiated products
+lu2023	structural	Lu	2023	Semi-nonparametric estimation of random coefficients logit model for aggregate demand
+dunker2023	structural	Dunker	2023	Nonparametric identification of random coefficients in aggregate demand models for differentiated products
+lu2025	structural	Lu	2025	Estimating Discrete Choice Demand Models with Sparse Market-Product Shocks
+block1960	method	Block	1960	Random orderings and stochastic theories of responses
+falmagne1978	method	Falmagne	1978	A representation theorem for finite random scale systems
+grotschel1985	method	Grötschel	1985	Facets of the linear ordering polytope
+mcfadden1990	method	McFadden	1990	Stochastic rationality and revealed stochastic preference
+fishburn1992	method	Fishburn	1992	Induced binary probabilities and the linear ordering polytope: a status report
+reinelt1993	method	Reinelt	1993	A note on small linear-ordering polytopes
+fiorini2004	method	Fiorini	2004	A short proof of a theorem of Falmagne
+mcfadden2005	method	McFadden	2005	Revealed stochastic preference: a synthesis
+marti2011	method	Martí	2011	The Linear Ordering Problem
+kitamura2018	method	Kitamura	2018	Nonparametric Analysis of Random Utility Models
+smeulders2021	method	Smeulders	2021	Nonparametric Analysis of Random Utility Models: Computational Tools for Statistical Testing
+turansick2022	method	Turansick	2022	Identification in the random utility model
+doignon2023	method	Doignon	2023	Adjacencies on random ordering polytopes and flow polytopes
+kono2023	method	Kono	2023	Random Utility with Unobservable Alternatives
+chambers2024	method	Chambers	2024	The Limits of Identification in Discrete Choice
+rothenberg1971	structural	Rothenberg	1971	Identification in Parametric Models
+canova2009	structural	Canova	2009	Back to square one: Identification issues in DSGE models
+iskrev2010	structural	Iskrev	2010	Local identification in DSGE models
+komunjer2011	structural	Komunjer	2011	Dynamic Identification of Dynamic Stochastic General Equilibrium Models
+qu2012	structural	Qu	2012	Identification and frequency domain quasi-maximum likelihood estimation of linearized dynamic stochastic general equilibrium models
+mutschler2015	structural	Mutschler	2015	Identification of DSGE models—The effect of higher-order approximation and pruning
+qu2017	structural	Qu	2017	Global Identification in DSGE Models Allowing for Indeterminacy
+kociecki2018	structural	Kocięcki	2018	Global identification of linearized DSGE models
+kociecki2023	structural	Kocięcki	2023	A solution to the global identification problem in DSGE models
+qu2023	structural	Qu	2023	Using arbitrary precision arithmetic to sharpen identification analysis for DSGE models
+alsadoon2019	structural	Al-Sadoon	2019	The identification problem for linear rational expectations models

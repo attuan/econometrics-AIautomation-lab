@@ -1,0 +1,43 @@
+id	track	first_author	year	title
+rasch1960	method	Rasch	1960	Probabilistic Models for Some Intelligence and Attainment Tests
+andersen1970	method	Andersen	1970	Asymptotic Properties of Conditional Maximum-Likelihood Estimators
+chamberlain1985	method	Chamberlain	1985	Heterogeneity, Omitted Variable Bias, and Duration Dependence
+honore2000	method	Honoré	2000	Panel Data Discrete Choice Models with Lagged Dependent Variables
+hahn2001	method	Hahn	2001	The Information Bound of a Dynamic Panel Logit Model with Fixed Effects
+bonhomme2012	method	Bonhomme	2012	Functional Differencing
+kitazawa2022	method	Kitazawa	2022	Transformations and moment conditions for dynamic fixed effects logit models
+honore2025a	method	Honoré	2025	Moment Conditions for Dynamic Panel Logit Models with Fixed Effects
+kruiniger2020	method	Kruiniger	2020	Further results on the estimation of dynamic panel logit models with fixed effects
+dobronyi2021	method	Dobronyi	2021	Identification of Dynamic Panel Logit Models with Fixed Effects
+dano2023	method	Dano	2023	Transition Probabilities and Moment Restrictions in Dynamic Fixed Effects Logit Models
+honore2025b	method	Honoré	2025	Dynamic Ordered Panel Logit Models
+chamberlain2023	method	Chamberlain	2023	Identification in dynamic binary choice models
+dano2025	method	Dano	2025	Binary choice logit models with general fixed effects for panel and network data
+dano2026	method	Dano	2026	Dynamic Panel Multinomial Logit Models
+mbakop2023	method	Mbakop	2023	Identification in Some Discrete Choice Models: A Computational Approach
+manski1987	method	Manski	1987	Semiparametric Analysis of Random Effects Linear Models from Binary Panel Data
+magnac2004	method	Magnac	2004	Panel Binary Variables and Sufficiency: Generalizing Conditional Logit
+johnson2004	method	Johnson	2004	Identification in Discrete Choice Models with Fixed Effects
+chamberlain2010	method	Chamberlain	2010	Binary Response Models for Panel Data: Identification and Information
+davezies2023	method	Davezies	2023	Fixed-effects binary choice models with three or more periods
+rust1994	structural	Rust	1994	Structural Estimation of Markov Decision Processes
+magnac2002	structural	Magnac	2002	Identifying Dynamic Discrete Decision Processes
+fang2015	structural	Fang	2015	Estimating Dynamic Discrete Choice Models with Hyperbolic Discounting, with an Application to Mammography Decisions
+komarova2018	structural	Komarova	2018	Joint analysis of the discount factor and payoff parameters in dynamic discrete choice models
+abbring2020a	structural	Abbring	2020	Identifying the discount factor in dynamic discrete choice models
+abbring2020b	structural	Abbring	2020	A Comment on "Estimating Dynamic Discrete Choice Models with Hyperbolic Discounting" by Hanming Fang and Yang Wang
+kalouptsidi2021	structural	Kalouptsidi	2021	Identification of counterfactuals in dynamic discrete choice models
+abbring2025	structural	Abbring	2025	Identifying Present-Biased Discount Functions in Dynamic Discrete Choice Models
+hao2025	structural	Hao	2025	Semiparametric Identification of the Discount Factor and Payoff Function in Dynamic Discrete Choice Models
+kruskal1977	method	Kruskal	1977	Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics
+hall2003	method	Hall	2003	Nonparametric estimation of component distributions in a multivariate mixture
+hall2005	method	Hall	2005	Nonparametric inference in multivariate mixtures
+allman2009	method	Allman	2009	Identifiability of parameters in latent structure models with many observed variables
+kasahara2009	method	Kasahara	2009	Nonparametric Identification of Finite Mixture Models of Dynamic Discrete Choices
+hu2012	method	Hu	2012	Nonparametric identification of dynamic models with unobserved state variables
+kasahara2014	method	Kasahara	2014	Non-parametric identification and estimation of the number of components in multivariate mixtures
+bonhomme2016	method	Bonhomme	2016	Non-parametric estimation of finite mixtures from repeated measurements
+tahmasebi2018	method	Tahmasebi	2018	On the Identifiability of Finite Mixtures of Finite Product Measures
+vandermeulen2019	method	Vandermeulen	2019	An operator theoretic approach to nonparametric mixture models
+higgins2023	method	Higgins	2023	Identification of mixtures of dynamic discrete choices
+higgins2026	method	Higgins	2026	Learning Markov Processes with Latent Variables

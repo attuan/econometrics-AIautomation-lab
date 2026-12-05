@@ -1,0 +1,55 @@
+id	track	first_author	year	title
+cavanagh1995	method	Cavanagh	1995	Inference in Models with Nearly Integrated Regressors
+elliott1996	method	Elliott	1996	Efficient Tests for an Autoregressive Unit Root
+stambaugh1999	method	Stambaugh	1999	Predictive regressions
+jansson2006	method	Jansson	2006	Optimal Inference in Regression Models with Nearly Integrated Regressors
+campbell2006	method	Campbell	2006	Efficient tests of stock return predictability
+phillips2009	method	Phillips	2009	Econometric Inference in the Vicinity of Unity
+magdalinos2009	method	Magdalinos	2009	Limit Theory for Cointegrated Systems with Moderately Integrated and Moderately Explosive Regressors
+kostakis2015	method	Kostakis	2015	Robust Econometric Inference for Stock Return Predictability
+elliott2015	method	Elliott	2015	Nearly Optimal Tests When a Nuisance Parameter Is Present Under the Null Hypothesis
+moreira2016	method	Moreira	2016	A Critical Value Function Approach, with an Application to Persistent Time-Series
+dou2021	method	Dou	2021	Generalized Local-to-Unity Models
+werker2022	method	Werker	2022	Semiparametric testing with highly persistent predictors
+aradillas2025	method	Fernández	2025	Approximate Least-Favorable Distributions and Nearly Optimal Tests via Stochastic Mirror Descent
+ketz2025	method	Ketz	2025	Numerical Analysis of Test Optimality
+newey1987	method	Newey	1987	A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix
+andrews1991	method	Andrews	1991	Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation
+kiefer2000	method	Kiefer	2000	Simple Robust Testing of Regression Hypotheses
+jansson2004	method	Jansson	2004	The Error in Rejection Probability of Simple Autocorrelation Robust Tests
+kiefer2005	method	Kiefer	2005	A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests
+muller2007	method	Müller	2007	A theory of robust long-run variance estimation
+sun2008	method	Sun	2008	Optimal Bandwidth Selection in Heteroskedasticity-Autocorrelation Robust Testing
+muller2014	method	Müller	2014	HAC Corrections for Strongly Autocorrelated Time Series
+sun2014	method	Sun	2014	Let's fix it: Fixed-b asymptotics versus small-b asymptotics in heteroskedasticity and autocorrelation robust inference
+preinerstorfer2016	method	Preinerstorfer	2016	On Size and Power of Heteroskedasticity and Autocorrelation Robust Tests
+potscher2018	method	Pötscher	2018	Controlling the size of autocorrelation robust tests
+lazarus2018	method	Lazarus	2018	HAR Inference: Recommendations for Practice
+lazarus2021	method	Lazarus	2021	The Size-Power Tradeoff in HAR Inference
+muller2022	method	Müller	2022	Spatial Correlation Robust Inference
+kolokotrones2024	method	Kolokotrones	2024	Is Newey–West optimal among first-order kernels?
+dou2024	method	Dou	2024	Optimal HAR inference
+robinson1988	method	Robinson	1988	Root-N-Consistent Semiparametric Regression
+newey1994	method	Newey	1994	The Asymptotic Variance of Semiparametric Estimators
+robins2008	method	Robins	2008	Higher order influence functions and minimax estimation of nonlinear functionals
+robins2009	method	Robins	2009	Semiparametric minimax rates
+chernozhukov2018a	method	Chernozhukov	2018	Double/debiased machine learning for treatment and structural parameters
+rotnitzky2021	method	Rotnitzky	2021	Characterization of parameters with a mixed bias property
+balakrishnan2023	method	Balakrishnan	2023	The Fundamental Limits of Structure-Agnostic Functional Estimation
+kennedy2024	method	Kennedy	2024	Minimax rates for heterogeneous causal effect estimation
+jin2024	method	Jin	2024	Structure-agnostic Optimality of Doubly Robust Learning for Treatment Effect Estimation
+bonvini2024	method	Bonvini	2024	Doubly-robust inference and optimality in structure-agnostic models with smoothness
+jin2025a	method	Jin	2025	It's Hard to Be Normal: The Impact of Noise on Structure-agnostic Estimation
+jin2025b	method	Jin	2025	Sharp Structure-Agnostic Lower Bounds for General Linear Functional Estimation
+liu2026	method	Liu	2026	On the Asymptotic Inadmissibility of Double Machine Learning Estimators Under Structure-Agnostic Models
+saez2010	causal	Saez	2010	Do Taxpayers Bunch at Kink Points?
+chetty2011	causal	Chetty	2011	Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records
+kleven2013	causal	Kleven	2013	Using Notches to Uncover Optimization Frictions and Structural Elasticities: Theory and Evidence from Pakistan
+kleven2016	causal	Kleven	2016	Bunching
+blomquist2021	causal	Blomquist	2021	On Bunching and Identification of the Taxable Income Elasticity
+bertanha2023	causal	Bertanha	2023	Better bunching, nicer notching
+goff2022	causal	Goff	2022	Partial Identification from Bunching at Kinks and Notches
+pollinger2023	causal	Pollinger	2023	Kinks Know More: Policy Evaluation Beyond Bunching with an Application to Solar Subsidies
+anagol2024	causal	Anagol	2024	Diffuse Bunching with Frictions: Theory and Estimation
+song2024	causal	Song	2024	Identification and Inference in General Bunching Designs
+huang2026b	causal	Huang	2026	Weak Identification in Bunching Designs: Rare Events and Counterfactual Uncertainty

@@ -1,0 +1,33 @@
+id	track	first_author	year	title
+fishburn1989	method	Fishburn	1989	Binary choice probabilities and rankings
+dridi1980	method	Dridi	1980	Sur les distributions binaires associées à des distributions ordinales
+cohen1990	method	Cohen	1990	Random utility representation of binary choice probabilities: A new class of necessary conditions
+mclennan1990	method	McLennan	1990	Binary stochastic choice
+gilboa1990	method	Gilboa	1990	A necessary but insufficient condition for the stochastic binary choice problem
+suck1992	method	Suck	1992	Geometric and combinatorial properties of the polytope of binary choice probabilities
+leung1994	method	Leung	1994	More facets from fences for linear ordering and acyclic subgraph polytopes
+koppen1995	method	Koppen	1995	Random utility representation of binary choice probabilities: Critical graphs yielding critical necessary conditions
+christof1996	method	Christof	1996	Combinatorial optimization and small polytopes
+bolotashvili1999	method	Bolotashvili	1999	New facets of the linear ordering polytope
+christof2001	method	Christof	2001	Decomposition and parallelization techniques for enumerating the facets of combinatorial polytopes
+fiorini2001	method	Fiorini	2001	Determining the automorphism group of the linear ordering polytope
+newman2001	method	Newman	2001	Fences are futile: on relaxations for the linear ordering problem
+suck2002	method	Suck	2002	Independent random utility representations
+fiorini2004b	method	Fiorini	2004	Weak order polytopes
+doignon2006	method	Doignon	2006	Facets of the linear ordering polytope: A unification for the fence family through weighted graphs
+fiorini2006a	method	Fiorini	2006	{0,1/2}-Cuts and the linear ordering problem: surfaces that define facets
+fiorini2006b	method	Fiorini	2006	How to recycle your facets
+doignon2009	method	Doignon	2009	Weighted graphs defining facets: a connection between stable set and linear ordering polytopes
+oswald2009	method	Oswald	2009	Applying mod-k-cuts for solving linear ordering problems
+bremner2009	method	Bremner	2009	Polyhedral representation conversion up to symmetries
+charon2010	method	Charon	2010	An updated survey on the linear ordering problem for weighted or unweighted tournaments
+dutour2010	method	Dutour Sikirić	2010	The contact polytope of the Leech lattice
+katthan2011	method	Katthän	2011	The linear ordering polytope via representations
+lorwald2015	method	Lörwald	2015	PANDA: a software for polyhedral transformations
+deza2016	method	Deza	2016	Enumeration of the facets of cut polytopes over some highly symmetric graphs
+doignon2016	method	Doignon	2016	Primary facets of order polytopes
+avis2018	method	Avis	2018	mplrs: A scalable parallel vertex/facet enumeration code
+davisstober2018	method	Davis-Stober	2018	Extended formulations for order polytopes through network flows
+bruns2022	method	Bruns	2022	Automorphism groups and normal forms in Normaliz
+bruns2023	method	Bruns	2023	Polytope volume in Normaliz
+mallahikarai2026	method	Mallahi-Karai	2026	On the Dimension of the Best-Worst Choice Polytope

@@ -1,0 +1,39 @@
+id	track	first_author	year	title
+turansick2025	method	Turansick	2025	An alternative approach for nonparametric analysis of random utility models
+liao2025	method	Liao	2025	Random Utility with Aggregation
+chang2026	method	Chang	2026	Alternative Computational Formulations for Testing Discrete-Choice Random Utility Models: Half-Space and Network-Flow Formulations
+chang2026b	method	Chang	2026	Random Utility Models in the Consumption-Budget Setting: Vertex and Network-Flow Characterizations
+caradonna2026	method	Caradonna	2026	Identification in Stochastic Choice
+stoye2019	method	Stoye	2019	Revealed Stochastic Preference: A one-paragraph proof and generalization
+dean2022	method	Dean	2022	A Better Test of Choice Overload
+davisstober2018	method	Davis-Stober	2018	Extended formulations for order polytopes through network flows
+sprumont2022	method	Sprumont	2022	Regular random choice and the triangle inequalities
+suck2016	method	Suck	2016	Regular choice systems: A general technique to represent them by random variables
+mccausland2020	method	McCausland	2020	Testing the Random Utility Hypothesis Directly
+mccausland2024	method	McCausland	2024	A population choice experiment for testing axioms of stochastic discrete choice
+koida2024	method	Koida	2024	A dual approach to nonparametric characterization for random utility models
+chambers2024b	method	Chambers	2024	Correlated choice
+kashaev2023	method	Kashaev	2023	Dynamic and Stochastic Rational Behavior
+aguiar2023	method	Aguiar	2023	Random utility and limited consideration
+deb2023	method	Deb	2023	Revealed Price Preference: Theory and Empirical Analysis
+fang2023	method	Fang	2023	Inference for Large-Scale Linear Systems With Known Coefficients
+apesteguia2017	method	Apesteguia	2017	Single-Crossing Random Utility Models
+apesteguia2021	method	Apesteguia	2021	Separating Predicted Randomness from Residual Behavior
+petri2023	method	Petri	2023	Binary single-crossing random utility models
+azrieli2026	method	Azrieli	2026	Marginal stochastic choice
+im2022	method	Im	2022	Non-rationalizable individuals and stochastic rationalizability
+fishburn1989	method	Fishburn	1989	Binary choice probabilities and rankings
+cohen1990	method	Cohen	1990	Random utility representation of binary choice probabilities: A new class of necessary conditions
+gilboa1990	method	Gilboa	1990	A necessary but insufficient condition for the stochastic binary choice problem
+monderer1992	method	Monderer	1992	The stochastic choice problem: A game-theoretic approach
+barbera1986	method	Barbera	1986	Falmagne and the Rationalizability of Stochastic Choices in Terms of Random Orderings
+hoderlein2014	method	Hoderlein	2014	Revealed Preferences in a Heterogeneous Population
+manski2007	method	Manski	2007	Partial Identification of Counterfactual Choice Probabilities
+jagabathula2019	method	Jagabathula	2019	The Limit of Rationality in Choice Modeling: Formulation, Computation, and Implications
+regenwetter2011	method	Regenwetter	2011	Transitivity of preferences
+feldman2022	method	Feldman	2022	Revealing a preference for mixtures: An experimental study of risk
+strzalecki2025	method	Strzalecki	2025	Stochastic Choice Theory
+tang2009	method	Tang	2009	Computer-aided proofs of Arrow's and other impossibility theorems
+brandl2016	method	Brandl	2016	The impossibility of extending random dictatorship to weak preferences
+brandt2017	method	Brandt	2017	Optimal bounds for the no-show paradox via SAT solving
+brandl2018	method	Brandl	2018	Proving the Incompatibility of Efficiency and Strategyproofness via SMT Solving
