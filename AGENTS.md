@@ -31,7 +31,7 @@ LaTeX・Markdown・CSV・JSON（正本） ──latexmk──▶ PDF
 ├── common/figs/             README の図（lab_figs.py で描く）
 ├── common/video/            動画プレイヤーと規約（lib.js, player.js, STYLE.md）
 ├── guide/video/             ラボ案内の動画
-├── tools/                   score_themes.py / litdb.py / verify_dois.py / lock_pap.py / check_video.sh / deploy_pages.py
+├── tools/                   score_themes.py / judge_themes.py / compare_theme_scores.py / litdb.py / verify_dois.py / lock_pap.py / check_video.sh / deploy_pages.py
 ├── portal/                  ポータルの生成器（build.py, tex2html.py, md2html.py, assets/）。dist/ は生成物
 ├── literature/              文献マスター表（papers.csv。唯一の正）と、統合前の出力（incoming/）
 ├── theme/                   段階1: 採点軸の解説（paper/）、採点表と重み（research/）、出典（common/refs.bib）
@@ -166,6 +166,7 @@ cd <project> && Rscript code/00_run_all.R             # 分析を端から端ま
 python3 tools/litdb.py verify && python3 tools/litdb.py check   # 文献マスター表の照合と点検
 python3 tools/litdb.py bib <project>                   # マスター表から common/refs.bib を作る
 python3 tools/lock_pap.py <project> --check
+python3 tools/judge_themes.py && python3 tools/compare_theme_scores.py   # テーマの票を直したら: 決定モデルの判定と食い違いの一覧（D・X・L・S の点。DECISIONS.md D16）
 python3 theme/paper/scripts/build.py                   # 星取り表（theme/paper の latexmk の前に）
 python3 common/figs/lab_figs.py                        # README の図
 python3 portal/build.py                                # ポータル（変換警告0を確認）

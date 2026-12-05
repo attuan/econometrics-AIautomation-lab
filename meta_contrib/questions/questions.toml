@@ -218,10 +218,12 @@ text = "Is the title phrased as a claim or a question, rather than as a descript
 [[q]]
 id = "ST20"
 set = "style"
+note = "分析では使わない。モデルは語数を数えられなかった（点検で、100語未満の実際の割合21%に対し、モデルは49%を はい）。語数は計算で入れる（2026-11-24）"
 text = "Is the abstract shorter than about 100 words?"
 [[q]]
 id = "ST21"
 set = "style"
+note = "分析では使わない。モデルは語数を数えられなかった（点検で、100語未満の実際の割合21%に対し、モデルは49%を はい）。語数は計算で入れる（2026-11-24）"
 text = "Is the abstract longer than about 250 words?"
 [[q]]
 id = "ST22"

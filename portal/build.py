@@ -218,9 +218,10 @@ def literature_page(site):
 def themes_page(site):
     rows, axes, arows, groups = score_themes.load()
     keep = {"id", "track", "design", "cluster", "theme", "K", "status", "capped", "nearest", "data_check", "field", "design_type", "data_sources",
-            "competitors", "lit_trend", "first_project", "risks", "sources", "rationale", "win_thesis", "raw_N", "raw_D", *axes}
+            "competitors", "lit_trend", "first_project", "risks", "sources", "rationale", "win_thesis", "raw_N", "raw_D", *axes,
+            "dm_axes", "dm_stale", "flags", *(f"ai_{a}" for a in axes)}
     data = {
-        "axes": [{"id": r["axis"], "group": r["group"], "name": r["name"]} for r in arows],
+        "axes": [{"id": r["axis"], "group": r["group"], "name": r["name"], "source": r.get("source", "ai")} for r in arows],
         "tracks": TRACK,
         "portfolio": score_themes.PORTFOLIO,
         "themes": [{k: (float(v) if k in axes or k == "K" else v) for k, v in r.items() if k in keep} for r in rows],
@@ -247,7 +248,7 @@ def themes_page(site):
 <label><input type="checkbox" id="showaxes"> 15軸を表示</label><button id="copy">候補をコピー</button><span id="sortnote" class="sub"></span><span id="copied"></span></div>
 <div id="picked" class="portfolio"></div>
 <div class="tablewrap"><table id="hoshi" class="hoshi"></table></div>
-<p class="legend">群の点は20〜100。◎=5　○=4　△=3　▲=2　×=1。* は根拠の欄が空で上限2点にした軸。見出しを押すと並べ替わる。軸の定義は <a data-src="theme/paper/main.tex">テーマをどう選ぶか</a>。</p>
+<p class="legend">群の点は20〜100。◎=5　○=4　△=3　▲=2　×=1（四捨五入）。* は根拠の欄が空で上限2点にした軸。下線つきの軸は、決定モデルのはい／いいえ質問で測った点である（1〜5の連続値。2026-12-01 から。<a data-src="theme/research/decision_scoring.md">経緯</a>）。「食い違い」は、AI の採点と決定モデルで順位が大きくずれた軸で、人が見る所である。見出しを押すと並べ替わる。軸の定義は <a data-src="theme/paper/main.tex">テーマをどう選ぶか</a>。</p>
 <div id="detail" class="card" hidden></div>
 <h2>軸の一覧</h2><div class="tablewrap"><table id="weights"></table></div>"""
     script = f'<script id="data" type="application/json">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script><script src="../assets/themes.js"></script>'
@@ -357,6 +358,10 @@ def main():
         th.append(md_page(site, ROOT / "theme/research/if_predictor_summary.md", "theme/if_predictor.html", title="題目と要旨から IF を当てる（非公開）"))
     if (ROOT / "theme/research/contribution_types.md").exists():
         th.append(md_page(site, ROOT / "theme/research/contribution_types.md", "theme/contribution_types.html", title="評価される貢献とは何か（メタ研究の構想）"))
+    if (ROOT / "theme/research/decision_scoring.md").exists():
+        th.append(md_page(site, ROOT / "theme/research/decision_scoring.md", "theme/decision_scoring.html", title="採点軸を決定モデルで測り直す"))
+    if (ROOT / "theme/research/dm/report.md").exists():
+        th.append(md_page(site, ROOT / "theme/research/dm/report.md", "theme/dm_report.html", title="決定モデルの点といまの採点の比較（数値）"))
     if (ROOT / "theme/research/sources.md").exists():
         th.append(md_page(site, ROOT / "theme/research/sources.md", "theme/sources.html", title="出典の照合記録"))
     site.nav.append(("1. テーマ選定", th))
