@@ -21,6 +21,10 @@
   const total = gs => Math.exp(gs.reduce((x, s) => x + Math.log(s), 0) / gs.length);
   const bar = s => `<span class="gbar" title="${s.toFixed(1)}"><i style="width:${Math.round((s - 20) / 0.8)}%"></i></span>`;
   const capped = (t, a) => (t.capped || '').split(' ').includes(a);
+  // 決定モデルで測った軸（axes.csv の source = dm）は 1〜5 の連続値。記号は四捨五入して出す
+  const isDm = (t, a) => (t.dm_axes || '').split(' ').includes(a);
+  const mk = v => MARK[Math.round(v)], mc = v => 'm' + Math.round(v);
+  const dmNote = (t, a) => isDm(t, a) ? `（決定モデル ${t[a].toFixed(1)}。AI 採点は ${esc(t['ai_' + a])}）` : '';
   const sortLabel = () => sortKey === 'total' ? '合計' : sortKey[0] === 'g' && sortKey.length === 2 ? GROUPS[+sortKey[1]] : (D.axes.find(a => a.id === sortKey) || {}).name;
 
   // 選ぶときの条件（上位10個の組合せ）
@@ -47,20 +51,21 @@
     let h = '<thead><tr><th>候補</th><th>順</th><th>型</th><th>テーマ</th>' + GROUPS.map((g, i) => th('g' + i, g, 'gh')).join('') + th('total', '合計', '')
       + (showAxes ? D.axes.map(a => th(a.id, a.id, 'ax', `${a.group}：${a.name}`)).join('') : '') + '</tr></thead><tbody>';
     rows.forEach(({ t, s, g }, i) => {
-      const badges = (t.status === 'pilot' ? '<span class="badge pilot">試行</span>' : t.status === 'screened' ? '<span class="badge pilot">一次採点</span>' : '') + (t.capped ? `<span class="badge flag">根拠なし: ${esc(t.capped)}</span>` : '');
+      const badges = (t.status === 'pilot' ? '<span class="badge pilot">試行</span>' : t.status === 'screened' ? '<span class="badge pilot">一次採点</span>' : '') + (t.capped ? `<span class="badge flag">根拠なし: ${esc(t.capped)}</span>` : '')
+        + (t.flags ? `<span class="badge pilot" title="AI の採点と決定モデルで、順位が大きくずれた軸">食い違い: ${esc(t.flags)}</span>` : '');
       h += `<tr data-id="${t.id}" class="${selected === t.id ? 'on' : ''}">`
         + `<td><input type="checkbox" aria-label="${t.id} を候補に入れる" ${picked.has(t.id) ? 'checked' : ''}></td><td class="num">${i + 1}</td>`
         + `<td>${esc(D.tracks[t.track] || t.track)}<br><span class="sub">${esc(t.design || '')}</span></td>`
         + `<td class="name"><b>${t.id}</b>　${esc(t.theme)}<br>${badges}</td>`
         + g.map(x => `<td class="gs"><b>${x.toFixed(0)}</b>${bar(x)}</td>`).join('')
         + `<td class="num total"><b>${s.toFixed(1)}</b></td>`
-        + (showAxes ? D.axes.map(a => `<td class="m m${t[a.id]}" title="${esc(a.name)}: ${t[a.id]}${capped(t, a.id) ? '（根拠が無いので上限2）' : ''}">${MARK[t[a.id]]}${capped(t, a.id) ? '*' : ''}</td>`).join('') : '') + '</tr>';
+        + (showAxes ? D.axes.map(a => `<td class="m ${mc(t[a.id])}" title="${esc(a.name)}: ${t[a.id]}${dmNote(t, a.id)}${capped(t, a.id) ? '（根拠が無いので上限2）' : ''}">${isDm(t, a.id) ? '<u>' + mk(t[a.id]) + '</u>' : mk(t[a.id])}${capped(t, a.id) ? '*' : ''}</td>`).join('') : '') + '</tr>';
     });
     $('hoshi').innerHTML = h + '</tbody>';
     $('sortnote').textContent = `並び順: ${sortLabel()}の高い順`;
     $('picked').innerHTML = portfolio();
-    let w = '<thead><tr><th>群</th><th>軸</th></tr></thead><tbody>';
-    for (const a of D.axes) w += `<tr><td>${esc(a.group)}</td><td><b>${a.id}</b>　${esc(a.name)}</td></tr>`;
+    let w = '<thead><tr><th>群</th><th>軸</th><th>点の出所</th></tr></thead><tbody>';
+    for (const a of D.axes) w += `<tr><td>${esc(a.group)}</td><td><b>${a.id}</b>　${esc(a.name)}</td><td>${a.source === 'dm' ? '決定モデル（はい／いいえ質問4問）' : 'AI の採点（人が補正）'}</td></tr>`;
     $('weights').innerHTML = w + '</tbody>';
     detail();
   }
@@ -70,8 +75,8 @@
     if (!t) { box.hidden = true; return; }
     const gs = groupScores(t);
     const axes = GROUPS.map((g, i) => `<dt>${esc(g)}　<b>${gs[i].toFixed(0)}</b></dt><dd>` + D.axes.filter(a => a.group === g)
-      .map(a => `<span class="axis"><span class="m${t[a.id]}">${MARK[t[a.id]]}</span> ${esc(a.name)}${capped(t, a.id) ? `（根拠なし。申告 ${esc(t['raw_' + a.id])} → 上限2）` : ''}</span>`).join('') + '</dd>').join('');
-    const rows = [['一言でいうと', t.win_thesis], ['最初の6か月', t.first_project], ['主なリスク', t.risks], ['採点の根拠', t.rationale],
+      .map(a => `<span class="axis"><span class="${mc(t[a.id])}">${mk(t[a.id])}</span> ${esc(a.name)}${dmNote(t, a.id)}${capped(t, a.id) ? `（根拠なし。申告 ${esc(t['raw_' + a.id])} → 上限2）` : ''}</span>`).join('') + '</dd>').join('');
+    const rows = [['決定モデルと食い違う軸（人が見る）', t.flags ? t.flags + '（どの質問で食い違ったかは theme/research/dm/flags.csv）' : ''], ['一言でいうと', t.win_thesis], ['最初の6か月', t.first_project], ['主なリスク', t.risks], ['採点の根拠', t.rationale],
       ['いちばん近い既存研究との差', t.nearest || '未記入（新規性は上限2点で計算）'], ['データの確認', t.data_check || '未記入（データ入手性は上限2点で計算）'],
       ['想定する設計', t.design_type], ['データ', t.data_sources], ['競合', t.competitors], ['研究動向', t.lit_trend], ['分野（JEL）', t.field], ['出典', t.sources]];
     box.hidden = false;

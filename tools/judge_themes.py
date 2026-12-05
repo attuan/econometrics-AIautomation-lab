@@ -8,8 +8,9 @@
 - 1テーマ1リクエスト（全質問をまとめて送る）。答えは P(はい)。
 - キャッシュ: theme/research/dm/judge_cache.jsonl（テーマ id × 質問文のハッシュ × 渡した文のハッシュ）。
   質問文か票を直すと、その分だけ取り直す。
-- 出力: theme/research/dm/predicates.csv（id, qid, p）、theme/research/themes_dm.csv（軸の点を P から作った採点表。
-  列は themes.csv と同じなので、python3 tools/score_themes.py --themes theme/research/themes_dm.csv で合計点が出る）
+- 出力: theme/research/dm/predicates.csv（id, qid, p）、theme/research/themes_dm.csv（軸の点を P から作った採点表）。
+  score_themes.py は、axes.csv の source が dm の軸（D・X・L・S。DECISIONS.md D16）だけ、ここから点を取る。
+  **票（themes.csv）を直したら、このスクリプトを走らせ直す。** 走らせ直すまで、直したテーマは AI 採点の点に戻る
 - --retest N: 先頭 N テーマをキャッシュを使わずにもう一度判定し、1回目との差を dm/retest.csv に書く（再現性の点検）
 - キーはリポジトリ直下の .env から読む（値は表示しない）。テーマの票は自分たちの文章で、区分は T0。
 """
@@ -56,9 +57,17 @@ def sha(text, n=16):
     return hashlib.sha256(text.encode()).hexdigest()[:n]
 
 
+def sheet_body(t):
+    return "\n".join(f"{label}: {(t.get(col) or '').strip() or '（記載なし）'}" for col, label in FIELDS)
+
+
+def sheet_hash(t):
+    """票（決定モデルに渡す欄）の指紋。score_themes.py が、票を直した後の古い判定を使わないために見る"""
+    return sha(sheet_body(t), 12)
+
+
 def build_input(pre, t):
-    body = "\n".join(f"{label}: {(t.get(col) or '').strip() or '（記載なし）'}" for col, label in FIELDS)
-    return f"{pre}\n\n{body}"
+    return f"{pre}\n\n{sheet_body(t)}"
 
 
 def call(input_text, questions, tries=6):
@@ -165,7 +174,7 @@ def main():
                 w.writerow([t["id"], q["id"], cache.get(key(t, q))])
     done = 0
     with open(ROOT / "theme/research/themes_dm.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(themes[0]))
+        w = csv.DictWriter(f, fieldnames=[*themes[0], "sheet_hash"])
         w.writeheader()
         for t in themes:
             p = {q["id"]: cache.get(key(t, q)) for q in qs}
@@ -177,6 +186,7 @@ def main():
                 row[ax] = f"{s[ax]:.2f}"
             row["K"] = f"{1 + 4 * p['K1']:.2f}" if p.get("K1") is not None else t["K"]
             row["status"] = "dm"
+            row["sheet_hash"] = sheet_hash(t)
             w.writerow(row)
             done += 1
     print(f"完了。入力 {tokens:,} トークン。失敗 {errors} 件。{done} テーマを themes_dm.csv に書いた。", flush=True)

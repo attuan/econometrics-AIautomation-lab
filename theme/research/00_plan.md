@@ -22,6 +22,10 @@ AI に大量の論文を読ませ、テーマと仮説を大量に出させ、�
 
 アンカーに従って採点し、迷ったら低い方を付ける。根拠（数値・出典 URL）を必ず短く書く。
 
+**点の出所は軸で違う（2026-12-01、`DECISIONS.md` D16）。** D・X・L・S の4軸は、決定モデルのはい／いいえ質問（`axis_questions.toml`）で測る。点は1〜5の連続値になる。
+残りの11軸は、これまでどおり AI が採点し、人が補正する。どの軸がどちらかは `axes.csv` の `source` 列（`dm`／`ai`）にある。
+`themes.csv` の D・X・L・S の欄は残す（決定モデルの判定が無いとき・票を直した後で判定し直していないときに使う）。
+
 | 群 | 記号 | 軸 | 5 | 3 | 1 |
 |---|---|---|---|---|---|
 | 問いの価値 | Q | 重要度 | 答えが出ると、分野外の経済学者や実務家の判断も変わる | 分野内では重要 | 誰の判断も変わらない |
@@ -112,16 +116,24 @@ python3 portal/build.py                  # ポータルの「星取り表」に�
 2. クラスタごと・軸ごとに、元の点と再採点の差の平均を出す。差が0.5点を超える所は、人が見て直す。
 3. 直した記録を `calibration/notes.md` に残し、status を `calibrated` にする。
 
-## 決定モデルによる再採点（試行。2026-12-01）
+## 決定モデルによる採点（2026-12-01 から）
 
-15軸を60問のはい／いいえ質問に分け、決定モデルで測り直す仕組みを足した。**正式な採点はまだ変えていない**（`DECISIONS.md` D16）。
-結果と直し方の案は `decision_scoring.md`、数値は `dm/report.md`。
+15軸を60問のはい／いいえ質問に分け、決定モデルで測る。**合計点に使うのは D・X・L・S の4軸だけである**（人の判断、`DECISIONS.md` D16）。
+残りの軸の判定は、AI の採点との食い違いを見つけるために使う。経緯と結果は `decision_scoring.md`、数値は `dm/report.md`。
+
+手順（テーマを足した・票を直したとき）:
+
+1. `python3 tools/judge_themes.py` で判定する。票を直したテーマと、質問を直した分だけ取り直される。
+2. `python3 tools/compare_theme_scores.py` で、食い違いの一覧（`dm/flags.csv`）を作り直す。
+3. `python3 tools/score_themes.py` で合計点を出す。判定が無いか古いテーマがあれば、件数と id が出る（そのテーマは AI の採点の点で計算される）。
+4. 星取り表の「食い違い」が付いた軸を、人が見て直す。直したら `calibration/notes.md` に書く。
 
 ```sh
 python3 tools/judge_themes.py            # 票に質問を当てる → dm/predicates.csv、themes_dm.csv（キーは .env）
 python3 tools/judge_themes.py --retest 15 # 同じテーマをもう一度判定し、差を見る
 python3 tools/compare_theme_scores.py    # いまの採点と比べる → dm/report.md、dm/items.csv、dm/flags.csv
-python3 tools/score_themes.py --themes theme/research/themes_dm.csv --out theme/research/dm/scored_dm.csv --top 10
+python3 tools/score_themes.py --top 10   # 合計点（D・X・L・S は決定モデル、残りは AI の採点）
+python3 tools/score_themes.py --ai-only --out /dev/null --top 10   # 比較用: 全軸を AI の採点で計算する
 ```
 
 - 質問は `axis_questions.toml`。1軸4問。質問を直すと、その質問だけ取り直される。
